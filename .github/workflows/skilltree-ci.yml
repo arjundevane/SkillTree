@@ -1,0 +1,46 @@
+name: SkillTree CI (PR Gate + Nightly Rot Check)
+
+on:
+  pull_request:
+    paths:
+      - "**/SKILL.md"
+      - ".cursor/**"
+      - ".cursorrules"
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - "skills/**"
+      - "packs/**"
+  push:
+    branches: ["main"]
+    paths:
+      - "**/SKILL.md"
+      - ".cursor/**"
+      - "skills/**"
+      - "packs/**"
+  schedule:
+    # Nightly skill-rot & security regression check at 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  skilltree-verify:
+    name: Audit Agent Skills & Verify SkillPacks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SkillTree PR Gate & Nightly Rot Check
+        uses: ./
+        with:
+          path: "."
+          mode: "both"
+          fail-on-warning: "false"
+
+      - name: Verify Signed .skillpack Archives
+        run: |
+          shopt -s nullglob
+          for pack in packs/*.skillpack; do
+            echo "Verifying $pack..."
+            python3 cli.py verify "$pack"
+          done
