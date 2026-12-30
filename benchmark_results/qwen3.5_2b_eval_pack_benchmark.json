@@ -1,0 +1,287 @@
+{
+  "model": "qwen3.5:2b",
+  "eval_only": true,
+  "think": false,
+  "phase0_baseline": [
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 143,
+      "completion_tokens": 60,
+      "elapsed_s": 6.38,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "#dc\n!define sumsq(n) {\n    p $0\n    for i = 1 to n do {\n        p $i * $i\n        add $p\n    }\n}\nsumsq(10)\np $p",
+      "detail": "[dc_sum_squares_10] rc=2 err=Parse error: bad character '!'\n    <stdin>:2",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_squares_10] rc=2 err=Parse error: bad character '!'\n    <stdin>:2"
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_cubes",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 142,
+      "completion_tokens": 67,
+      "elapsed_s": 4.06,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "#dc\n!define sum_cubes() {\n    p $0\n    for i = 1 to 6 do {\n        p $i\n        p $i * $i * $i\n        add $0\n    }\n}\nsum_cubes()\np $0",
+      "detail": "[dc_sum_cubes_6] rc=2 err=Parse error: bad character '!'\n    <stdin>:2",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_cubes_6] rc=2 err=Parse error: bad character '!'\n    <stdin>:2"
+      ]
+    },
+    {
+      "task_id": "heldout_bsd_sed_rev_sub",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 131,
+      "completion_tokens": 24,
+      "elapsed_s": 1.75,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": ":loop\nN\ns/foo/BAR/g\nd\nx\nl\nb loop",
+      "detail": "[bsd_sed_sub_and_reverse] Stdout mismatch: got='', expected='BAR three BAR\\ntwo\\none BAR'",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_sub_and_reverse] Stdout mismatch: got='', expected='BAR three BAR\\ntwo\\none BAR'"
+      ]
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 178,
+      "completion_tokens": 62,
+      "elapsed_s": 3.83,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "[\n  .[] | {\n    balance: (if .type == \"credit\" then .amt else -(.amt) end),\n    count: length,\n    _dept: .dept\n  } | sort_by(._dept) | from_entries\n]",
+      "detail": "[jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"_dept\"",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"_dept\""
+      ]
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 211,
+      "completion_tokens": 223,
+      "elapsed_s": 12.04,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE json_path AS (\n    -- Base case: start from the first element of the JSON array\n    SELECT \n        id, \n        0 AS depth,\n        '[{\"id\":10,\"parent\":null,\"name\":\"all\"}]' AS path\n    FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n\n    UNION ALL\n\n    -- Recursive case: traverse children\n    SELECT \n        j.id,\n        j.depth + 1 AS depth,\n        j.path || '/' || json_each_value(j.parent) AS path\n    FROM json_path j\n    JOIN json_each ON j.parent = json_each_value(json_path.j.parent)\n    WHERE json_each_value(j.parent) IS NOT NULL\n)\nSELECT id, depth, path FROM json_path ORDER BY id;",
+      "detail": "[sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: j.parent\n  S depth,         j.path || '/' || json_each_value(j.parent) AS path     FROM j\n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: j.parent\n  S depth,         j.path || '/' || json_each_value(j.parent) AS path     FROM j\n               "
+      ]
+    }
+  ],
+  "phase2_run2_heldout_cache_hit": [
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 701,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 2918,
+      "completion_tokens": 132,
+      "elapsed_s": 12.56,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1 sa\n7 sn\n[\n  la ln * sa\n  ln 1 - sn\n  0 ln >m\n] sm\nlmx\nla p",
+      "detail": "[dc_sum_squares_10] Output mismatch: got='5040' (full='5040'), expected='385'",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_squares_10] Output mismatch: got='5040' (full='5040'), expected='385'",
+        "Attempt 2 failed: [dc_sum_squares_10] Output mismatch: got='5040' (full='5040'), expected='385'",
+        "Attempt 3 failed: [dc_sum_squares_10] Output mismatch: got='5040' (full='5040'), expected='385'"
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_cubes",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 699,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 2911,
+      "completion_tokens": 132,
+      "elapsed_s": 12.32,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1 sa\n7 sn\n[\n  la ln * sa\n  ln 1 - sn\n  0 ln >m\n] sm\nlmx\nla p",
+      "detail": "[dc_sum_cubes_6] Output mismatch: got='5040' (full='5040'), expected='441'",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_cubes_6] Output mismatch: got='5040' (full='5040'), expected='441'",
+        "Attempt 2 failed: [dc_sum_cubes_6] Output mismatch: got='5040' (full='5040'), expected='441'",
+        "Attempt 3 failed: [dc_sum_cubes_6] Output mismatch: got='5040' (full='5040'), expected='441'"
+      ]
+    },
+    {
+      "task_id": "heldout_bsd_sed_rev_sub",
+      "runtime": "sed",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "cli/sed-bsd/hold-space-reverse.md"
+      ],
+      "routing_hops": 3,
+      "nodes_inspected": 6,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 1049,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1698,
+      "completion_tokens": 35,
+      "elapsed_s": 6.8,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1!G\nh\n$!d\ns/foo/BAR/g",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/jq-json.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 5,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 824,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 3296,
+      "completion_tokens": 260,
+      "elapsed_s": 19.91,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "[.[] | .dept] as $depts |\ngroup_by($depts) |\nmap({\n  key: .[0].dept,\n  value: {\n    balance: (map(if .type == \"credit\" then .amt else -.amt end) | add // 0),\n    count: length\n  }\n}) |\nfrom_entries",
+      "detail": "[jq_dept_balance] JSON mismatch: got={'ops': {'balance': 425, 'count': 5}}, expected={'eng': {'balance': 375, 'count': 2}, 'ops': {'balance': 50, 'count': 3}}",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] JSON mismatch: got={'ops': {'balance': 425, 'count': 5}}, expected={'eng': {'balance': 375, 'count': 2}, 'ops': {'balance': 50, 'count': 3}}",
+        "Attempt 2 failed: [jq_dept_balance] JSON mismatch: got={'ops': {'balance': 425, 'count': 5}}, expected={'eng': {'balance': 375, 'count': 2}, 'ops': {'balance': 50, 'count': 3}}",
+        "Attempt 3 failed: [jq_dept_balance] JSON mismatch: got={'ops': {'balance': 425, 'count': 5}}, expected={'eng': {'balance': 375, 'count': 2}, 'ops': {'balance': 50, 'count': 3}}"
+      ]
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/sqlite-json-cte.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 5,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 892,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 4215,
+      "completion_tokens": 777,
+      "elapsed_s": 50.61,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE\n  items AS (\n    SELECT\n      json_extract(value, '$.id') AS id,\n      json_extract(value, '$.parent') AS parent,\n      json_extract(value, '$.name') AS name\n    FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n  ),\n  walk(id, full_path) AS (\n    SELECT id, name AS full_path\n    FROM items\n    WHERE parent IS NULL\n    UNION ALL\n    SELECT i.id, w.full_path || '/' || i.name\n    FROM items i\n    JOIN walk w ON i.parent = w.id\n  )\nSELECT \n  t1.id,\n  w.depth,\n  t2.full_path\nFROM (\n  SELECT \n    id,\n    name AS full_path,\n    0 AS depth\n  FROM items\n  WHERE parent IS NULL\n) t1\nJOIN walk w ON t1.id = w.id;",
+      "detail": "[sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: w.depth\n   walk w ON i.parent = w.id   ) SELECT    t1.id,   w.depth,   t2.full_path FROM\n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: ambiguous column name: id\n  s i     JOIN walk w ON i.parent = w.id   ) SELECT id, depth, full_path FROM ( \n              ",
+        "Attempt 2 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: t2.depth\n   walk w ON i.parent = w.id   ) SELECT    t1.id,   t2.depth,   t2.full_path FRO\n               ",
+        "Attempt 3 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: w.depth\n   walk w ON i.parent = w.id   ) SELECT    t1.id,   w.depth,   t2.full_path FROM\n                "
+      ]
+    }
+  ],
+  "phase2_multi_branch_route": {
+    "prompt": "First aggregate a JSON array of trades using jq group_by/from_entries, and also write a macOS BSD sed hold-space script to reverse the output lines.",
+    "selected": [
+      "data/jq-json.md",
+      "cli/sed-bsd/hold-space-reverse.md"
+    ],
+    "hops": 4,
+    "nodes_inspected": 8,
+    "total_leaves": 5,
+    "routing_tokens": 1291,
+    "elapsed_s": 4.269
+  }
+}

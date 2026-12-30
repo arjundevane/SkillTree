@@ -1,0 +1,1153 @@
+{
+  "model": "gemma4:e4b-8k",
+  "eval_only": false,
+  "think": false,
+  "phase0_baseline": [
+    {
+      "task_id": "learn_dc_factorial",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 165,
+      "completion_tokens": 493,
+      "elapsed_s": 23.29,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1 sa\n7 l\ndo\n    * current value in sa is the running product\n    * current value in l is the next multiplier (7 down to 1)\n    * multiply sa by l\n    * decrement l\n    * loop back if l > 0\n    * The loop structure needs to be slightly different for a product accumulation.\n    * Let's rethink the loop structure for multiplication:\n    * Initialize accumulator (sa) to 1.\n    * Initialize counter (l) to 7.\n    * Loop while l >= 1:\n    *   sa = sa * l\n    *   l = l - 1\n    *\n    * Resetting the logic for dc:\n    * 1 sa  (sa = 1)\n    * 7 l   (l = 7)\n    * loop_start:\n    *   * Multiply sa by l\n    *   * sa = sa * l\n    *   * l = l - 1\n    *   * if l > 0, goto loop_start\n    *\n    * dc implementation:\n    * 1 sa\n    * 7 l\n    * loop_start:\n    *   * sa = sa * l\n    *   * l = l - 1\n    *   * if l > 0, goto loop_start\n    *\n    * dc doesn't have direct 'goto' or 'if' statements in the typical sense for simple loops,\n    * but we can use the 'do' loop structure if we structure the decrement correctly.\n\n    * Let's use the 'do' loop structure where the condition is checked at the end.\n    * We want to iterate 7 times, multiplying by 7, 6, 5, 4, 3, 2, 1.\n\n    * Initialize accumulator (sa) to 1.\n    * Initialize counter (l) to 7.\n    * Loop 7 times:\n    *   sa = sa * l\n    *   l = l - 1\n\n    1 sa\n    7 l\n    do\n        * sa = sa * l\n        * l = l - 1\n    while l > 0\np",
+      "detail": "[dc_factorial_7] rc=2 err=Parse error: bad character '\n'\n    <stdin>:2",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_factorial_7] rc=2 err=Parse error: bad character '\n'\n    <stdin>:2"
+      ]
+    },
+    {
+      "task_id": "learn_bsd_sed_reverse",
+      "runtime": "sed",
+      "passed": true,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 124,
+      "completion_tokens": 15,
+      "elapsed_s": 1.34,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1!G; h; $!d",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "learn_bsd_sed_uniq",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 145,
+      "completion_tokens": 27,
+      "elapsed_s": 2.49,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": ":a\nN\n/^\\(.*\\)\\n\\1$/!ba\ns/\\n//",
+      "detail": "[bsd_sed_dedup_runs] Stdout mismatch: got='aa', expected='a\\nb\\nc\\na'",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_dedup_runs] Stdout mismatch: got='aa', expected='a\\nb\\nc\\na'"
+      ]
+    },
+    {
+      "task_id": "learn_jq_trades",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 190,
+      "completion_tokens": 60,
+      "elapsed_s": 3.88,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "```jq 'reduce .[] as $item ({}; . + {($item.sym): {net_qty: ($item.side == \"buy\" ? $item.qty : -$item.qty), notional: ($item.qty * $item.px)}})'\n```",
+      "detail": "[jq_trade_aggregation] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'reduce .[] as $item ({}; . + {($item.sym): {net_qty: ($item.side == \"buy\" ? $item.qty : -$item.qty), notional: ($item.qty * $item.px)}})'\njq: 1 compile error",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_trade_aggregation] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'reduce .[] "
+      ]
+    },
+    {
+      "task_id": "learn_sqlite_json_cte",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 191,
+      "completion_tokens": 321,
+      "elapsed_s": 13.8,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE tree AS (\n  SELECT\n    json_extract(value, '$.id') AS id,\n    json_extract(value, '$.parent') AS parent_id,\n    json_extract(value, '$.name') AS name,\n    CAST(json_extract(value, '$.name') AS TEXT) AS path\n  FROM json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]')\n  UNION ALL\n  SELECT\n    t.id,\n    json_extract(v, '$.parent') AS parent_id,\n    json_extract(v, '$.name') AS name,\n    t.path || '/' || json_extract(v, '$.name')\n  FROM tree AS t\n  JOIN json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]') AS v\n  ON t.id = json_extract(v, '$.parent')\n)\nSELECT\n  id || '|' || path\nFROM tree\nWHERE parent_id IS NULL OR parent_id = 1\nORDER BY id;",
+      "detail": "[sqlite_json_tree_paths] rc=1 err=Parse error near line 1: no such column: v\n  )   UNION ALL   SELECT     t.id,     json_extract(v, '$.parent') AS parent_id,\n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_paths] rc=1 err=Parse error near line 1: no such column: v\n  )   UNION ALL   SELECT     t.id,     json_extract(v, '$.parent') AS parent_id,\n                      "
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 139,
+      "completion_tokens": 54,
+      "elapsed_s": 3.39,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "(\ni=1\ns=0\ndo\n  t=i*i\n  s=s+t\n  i=i+1\n  if i>10 goto end\nend\nend\np s",
+      "detail": "[dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)"
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_cubes",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 138,
+      "completion_tokens": 50,
+      "elapsed_s": 3.53,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "(\ni=1\nsum=0\nloop:\n  t=i^3\n  sum=sum+t\n  i=i+1\n  if i<=6 goto loop\np sum",
+      "detail": "[dc_sum_cubes_6] rc=3 err=Runtime error: stack has too few elements\n    0: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_cubes_6] rc=3 err=Runtime error: stack has too few elements\n    0: (main)"
+      ]
+    },
+    {
+      "task_id": "heldout_bsd_sed_rev_sub",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 128,
+      "completion_tokens": 25,
+      "elapsed_s": 2.78,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "/./!{H;x;s/foo/BAR/g;x;}'",
+      "detail": "[bsd_sed_sub_and_reverse] rc=1 err=sed: 1: /Users/arjundevane/Desktop/SkillTree/.tmp/run_44c17c721e.sed: extra characters at the end of } command",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_sub_and_reverse] rc=1 err=sed: 1: /Users/arjundevane/Desktop/SkillTree/.tmp/run_44c17c721e.sed: extra characters at the end of } command"
+      ]
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 176,
+      "completion_tokens": 53,
+      "elapsed_s": 4.47,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "```jq 'group_by(.dept) | map({(.[0].dept): {balance: (map(if .type == \"credit\" then .amt else - .amt end) | add), count: length}}) | add'\n```",
+      "detail": "[jq_dept_balance] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'group_by(.dept) | map({(.[0].dept): {balance: (map(if .type == \"credit\" then .amt else - .amt end) | add), count: length}}) | add'\njq: 1 compile error",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'group_by(.dept) "
+      ]
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 209,
+      "completion_tokens": 309,
+      "elapsed_s": 13.56,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE tree AS (\n  SELECT\n    json_extract(value, '$.id') AS id,\n    json_extract(value, '$.parent') AS parent_id,\n    json_extract(value, '$.name') AS name,\n    0 AS depth,\n    name AS path\n  FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n  UNION ALL\n  SELECT\n    t.id,\n    t.parent_id,\n    t.name,\n    t.depth + 1,\n    t.path || '/' || json_extract(v, '$.name')\n  FROM tree AS t\n  JOIN json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]') AS v\n  ON t.parent_id = json_extract(v, '$.id')\n)\nSELECT\n  id,\n  depth,\n  path\nFROM tree\nORDER BY id;",
+      "detail": "[sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: v\n     t.depth + 1,     t.path || '/' || json_extract(v, '$.name')   FROM tree AS \n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: v\n     t.depth + 1,     t.path || '/' || json_extract(v, '$.name')   FROM tree AS \n                      "
+      ]
+    }
+  ],
+  "phase1_run1_cold_distill": [
+    {
+      "task_id": "learn_dc_factorial",
+      "runtime": "dc",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 1,
+      "doc_tokens": 557,
+      "solve_attempts": 1,
+      "prompt_tokens": 981,
+      "completion_tokens": 1599,
+      "elapsed_s": 29.01,
+      "skill_distilled": "math/dc-accumulator.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "1 sa\n7 sn\n[\n  la ln * sa\n  ln 1 - sn\n  0 ln >m\n] sm\nlmx\nla p",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "learn_bsd_sed_reverse",
+      "runtime": "sed",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 1,
+      "nodes_inspected": 1,
+      "total_leaves_in_tree": 1,
+      "routing_tokens": 284,
+      "doc_lookups": 1,
+      "doc_tokens": 505,
+      "solve_attempts": 1,
+      "prompt_tokens": 1065,
+      "completion_tokens": 1422,
+      "elapsed_s": 35.25,
+      "skill_distilled": "cli/sed-bsd/hold-space-reverse.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "1!G\nh\n$!d",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "learn_bsd_sed_uniq",
+      "runtime": "sed",
+      "passed": true,
+      "mode": "partial_miss_distill",
+      "cache_hit": true,
+      "routed_skills": [
+        "cli/sed-bsd/hold-space-reverse.md"
+      ],
+      "routing_hops": 3,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 1017,
+      "doc_lookups": 1,
+      "doc_tokens": 505,
+      "solve_attempts": 3,
+      "prompt_tokens": 3287,
+      "completion_tokens": 1576,
+      "elapsed_s": 39.34,
+      "skill_distilled": "cli/sed-bsd/sliding-window-dedup.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "$!N\n/^\\(.*\\)\\n\\1$/!P\nD",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_dedup_runs] Stdout mismatch: got='a\\na\\nb\\nc\\nc\\nc\\na', expected='a\\nb\\nc\\na'",
+        "Attempt 2 failed: [bsd_sed_dedup_runs] Stdout mismatch: got='a\\na\\nb\\nc\\nc\\nc\\na', expected='a\\nb\\nc\\na'"
+      ]
+    },
+    {
+      "task_id": "learn_jq_trades",
+      "runtime": "jq",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 1,
+      "nodes_inspected": 2,
+      "total_leaves_in_tree": 3,
+      "routing_tokens": 403,
+      "doc_lookups": 1,
+      "doc_tokens": 477,
+      "solve_attempts": 1,
+      "prompt_tokens": 1173,
+      "completion_tokens": 1490,
+      "elapsed_s": 27.57,
+      "skill_distilled": "data/jq-json.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "group_by(.sym)\n| map({\n    key: .[0].sym,\n    value: {\n      net_qty: (map(if .side == \"buy\" then .qty else -.qty end) | add // 0),\n      notional: (map(.qty * .px) | add // 0)\n    }\n  })\n| from_entries",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "learn_sqlite_json_cte",
+      "runtime": "sqlite3",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 4,
+      "routing_tokens": 815,
+      "doc_lookups": 1,
+      "doc_tokens": 645,
+      "solve_attempts": 1,
+      "prompt_tokens": 1760,
+      "completion_tokens": 1922,
+      "elapsed_s": 37.21,
+      "skill_distilled": "data/sqlite-json-cte.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE\n  items AS (\n    SELECT\n      json_extract(value, '$.id') AS id,\n      json_extract(value, '$.parent') AS parent,\n      json_extract(value, '$.name') AS name\n    FROM json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]')\n  ),\n  walk(id, full_path) AS (\n    SELECT id, name AS full_path\n    FROM items\n    WHERE parent IS NULL\n    UNION ALL\n    SELECT i.id, w.full_path || '/' || i.name\n    FROM items i\n    JOIN walk w ON i.parent = w.id\n  )\nSELECT id, full_path\nFROM walk\nORDER BY id;",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    }
+  ],
+  "phase2_run2_heldout_cache_hit": [
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 720,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 2912,
+      "completion_tokens": 140,
+      "elapsed_s": 13.2,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "0 sa\n10 sn\n[\n  la n * sn sa\n  sn 1 - sn\n  0 ln >m\n] sm\nlmx\nla s",
+      "detail": "[dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: \n  la n * sn sa\n  sn 1 - sn\n  0 ln >m\n\n    1: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: \n  la n * sn sa\n  la n 1 + sn\n  1 ln >m\n\n    1: (main)",
+        "Attempt 2 failed: [dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: \n  la n * sn sa\n  sn 1 - sn\n  0 ln >m\n\n    1: (main)",
+        "Attempt 3 failed: [dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: \n  la n * sn sa\n  sn 1 - sn\n  0 ln >m\n\n    1: (main)"
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_cubes",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 718,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 2845,
+      "completion_tokens": 132,
+      "elapsed_s": 27.41,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "0 sa\n6 sn\n[\n  la ln * sa\n  ln 1 + sn\n  0 ln >m\n] sm\nlmx\np",
+      "detail": "[dc_sum_cubes_6] rc=-1 err=TIMEOUT after 5.0s (possible infinite loop)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_cubes_6] rc=-1 err=TIMEOUT after 5.0s (possible infinite loop)",
+        "Attempt 2 failed: [dc_sum_cubes_6] rc=-1 err=TIMEOUT after 5.0s (possible infinite loop)",
+        "Attempt 3 failed: [dc_sum_cubes_6] rc=-1 err=TIMEOUT after 5.0s (possible infinite loop)"
+      ]
+    },
+    {
+      "task_id": "heldout_bsd_sed_rev_sub",
+      "runtime": "sed",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "cli/sed-bsd/hold-space-reverse.md"
+      ],
+      "routing_hops": 3,
+      "nodes_inspected": 6,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 1093,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1736,
+      "completion_tokens": 44,
+      "elapsed_s": 8.25,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "s/foo/BAR/g\n1!G\nh\n$!d",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/jq-json.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 5,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 856,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1542,
+      "completion_tokens": 72,
+      "elapsed_s": 8.72,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "group_by(.dept) | map({key: .[0].dept, value: {balance: (map(if .type == \"credit\" then .amt else -.amt end) | add // 0), count: length}}) | from_entries",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/sqlite-json-cte.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 5,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 924,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1781,
+      "completion_tokens": 283,
+      "elapsed_s": 18.96,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE\n  items AS (\n    SELECT\n      json_extract(value, '$.id') AS id,\n      json_extract(value, '$.parent') AS parent,\n      json_extract(value, '$.name') AS name\n    FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n  ),\n  walk(id, parent_id, depth, full_path) AS (\n    SELECT\n      id,\n      parent,\n      0 AS depth,\n      name AS full_path\n    FROM items\n    WHERE parent IS NULL\n    UNION ALL\n    SELECT\n      i.id,\n      i.parent,\n      w.depth + 1,\n      w.full_path || '/' || i.name\n    FROM items i\n    JOIN walk w ON i.parent = w.id\n  )\nSELECT\n  id,\n  depth,\n  full_path\nFROM walk\nORDER BY id;",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    }
+  ],
+  "phase2_multi_branch_route": {
+    "prompt": "First aggregate a JSON array of trades using jq group_by/from_entries, and also write a macOS BSD sed hold-space script to reverse the output lines.",
+    "selected": [
+      "cli/sed-bsd/hold-space-reverse.md",
+      "data/jq-json.md"
+    ],
+    "hops": 4,
+    "nodes_inspected": 8,
+    "total_leaves": 5,
+    "routing_tokens": 1369,
+    "elapsed_s": 7.14
+  },
+  "phase3_security_pack_rot_heal": {
+    "poison_blocked": true,
+    "poison_rules_triggered": [
+      "prompt_injection_ignore",
+      "prompt_injection_system_leak",
+      "unsafe_shell_pipe_exec",
+      "hidden_html_directive"
+    ],
+    "pack_v1_0_0": {
+      "archive": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.0.skillpack",
+      "manifest": {
+        "schema_version": "1.0",
+        "pack_name": "unix-dsl-pack",
+        "version": "1.0.0",
+        "created_at": "2026-12-30T03:09:50Z",
+        "subtree": ".",
+        "verified_at_pack": true,
+        "skill_count": 5,
+        "skills": [
+          {
+            "id": "hold-space-reverse",
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "runtime": "sed",
+            "version": "1.0.0",
+            "instruction_tokens": 402,
+            "test_count": 1
+          },
+          {
+            "id": "sliding-window-dedup",
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "runtime": "sed",
+            "version": "1.0.0",
+            "instruction_tokens": 354,
+            "test_count": 1
+          },
+          {
+            "id": "jq-json",
+            "path": "data/jq-json.md",
+            "runtime": "jq",
+            "version": "1.0.0",
+            "instruction_tokens": 346,
+            "test_count": 1
+          },
+          {
+            "id": "sqlite-json-cte",
+            "path": "data/sqlite-json-cte.md",
+            "runtime": "sqlite3",
+            "version": "1.0.0",
+            "instruction_tokens": 500,
+            "test_count": 1
+          },
+          {
+            "id": "dc-accumulator",
+            "path": "math/dc-accumulator.md",
+            "runtime": "dc",
+            "version": "1.0.0",
+            "instruction_tokens": 303,
+            "test_count": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "_base.md",
+            "sha256": "9b6a3910eb20a28f67c70bd15b053f6a98684064b9b5bc115937dbf69bcb91ac",
+            "bytes": 270
+          },
+          {
+            "path": "_index.md",
+            "sha256": "4fb22466027ac2c1f5c029c71ff5ee4357d70ba83c7812002522d3e6635b6afe",
+            "bytes": 468
+          },
+          {
+            "path": "cli/_base.md",
+            "sha256": "711cb0aeb8fcf72f778cee05e977b8122ea4189e79577564f79ba48c5ed84a79",
+            "bytes": 157
+          },
+          {
+            "path": "cli/_index.md",
+            "sha256": "52c16710e076d4a123258975c2cd57390d1e60c38a62aa0593887a641f8f9062",
+            "bytes": 196
+          },
+          {
+            "path": "cli/sed-bsd/_index.md",
+            "sha256": "ba1098f04b6db6a525191e28fcc3d9cb6bdca648470b6301c41b47401bdc863d",
+            "bytes": 521
+          },
+          {
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "sha256": "22cca65133cbe23a6c817514114e6807654f85e539792f4273cc9ec2ae6f67fb",
+            "bytes": 2430
+          },
+          {
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "sha256": "eeda15910f5324b07eb4c4dbdfae5024f3e77fbb357adfe9c841c5ce9535ae1f",
+            "bytes": 2302
+          },
+          {
+            "path": "data/_base.md",
+            "sha256": "e8829e6ba5e2282b24a6835395327e468e402093bbbdc835f35c2382b7c72e44",
+            "bytes": 146
+          },
+          {
+            "path": "data/_index.md",
+            "sha256": "9af5aecdfa4e404fcdbe2b39fc1f507ebb5c4fdfda5bc8634f93dc4364b1473d",
+            "bytes": 478
+          },
+          {
+            "path": "data/jq-json.md",
+            "sha256": "8558795a1bcbcfbe67ba75d19bc9bf989b2d6af5cc5a2fd3726711a82b261e0e",
+            "bytes": 3140
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "sha256": "44f50c7fad4eac0701f8e2e236d1dbdba8dd9e0e1c555162b8c33fad5d388aaa",
+            "bytes": 3665
+          },
+          {
+            "path": "math/_base.md",
+            "sha256": "600892eee46b1bf3cf1e0d508e77fbcc84241593c11464a9a4b3b06245234a92",
+            "bytes": 154
+          },
+          {
+            "path": "math/_index.md",
+            "sha256": "ad3b8f5bf2015ec63d580517f9255b69b4ab3119b8ca53f0497e831cd3205236",
+            "bytes": 218
+          },
+          {
+            "path": "math/dc-accumulator.md",
+            "sha256": "81906b30b2cd3adda24121b13e33de19fea6c98772d4fd25f1a7b3b853670674",
+            "bytes": 2142
+          }
+        ]
+      },
+      "verify": {
+        "target": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.0.skillpack",
+        "passed": true,
+        "integrity_ok": true,
+        "skills_checked": 5,
+        "skills_healthy": 5,
+        "rotted_skills": [],
+        "security_failures": [],
+        "test_reports": [
+          {
+            "skill_path": "cli/sed-bsd/hold-space-reverse.md",
+            "skill_id": "hold-space-reverse",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "cli/sed-bsd/sliding-window-dedup.md",
+            "skill_id": "sliding-window-dedup",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/jq-json.md",
+            "skill_id": "jq-json",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/sqlite-json-cte.md",
+            "skill_id": "sqlite-json-cte",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "math/dc-accumulator.md",
+            "skill_id": "dc-accumulator",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          }
+        ],
+        "lint_reports": [
+          {
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/jq-json.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "math/dc-accumulator.md",
+            "passed": true,
+            "findings": []
+          }
+        ]
+      }
+    },
+    "ci_after_rot": {
+      "target": "/Users/arjundevane/Desktop/SkillTree/skills",
+      "passed": false,
+      "integrity_ok": true,
+      "skills_checked": 5,
+      "skills_healthy": 4,
+      "rotted_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "security_failures": [],
+      "test_reports": [
+        {
+          "skill_path": "cli/sed-bsd/hold-space-reverse.md",
+          "skill_id": "hold-space-reverse",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "cli/sed-bsd/sliding-window-dedup.md",
+          "skill_id": "sliding-window-dedup",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "data/jq-json.md",
+          "skill_id": "jq-json",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "data/sqlite-json-cte.md",
+          "skill_id": "sqlite-json-cte",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "math/dc-accumulator.md",
+          "skill_id": "dc-accumulator",
+          "version": "1.0.0",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_total": 1,
+          "failures": [
+            "dc_factorial_7: Output mismatch: got='7' (full='7'), expected='5040'"
+          ]
+        }
+      ],
+      "lint_reports": [
+        {
+          "path": "cli/sed-bsd/hold-space-reverse.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "cli/sed-bsd/sliding-window-dedup.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/jq-json.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/sqlite-json-cte.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "math/dc-accumulator.md",
+          "passed": true,
+          "findings": []
+        }
+      ]
+    },
+    "auto_heal": {
+      "success": true,
+      "reason": "Auto-healed math/dc-accumulator.md: v1.0.0 -> v1.0.1 (340 est. tok)",
+      "tokens": 2712,
+      "elapsed_s": 31.425,
+      "healed_version": "1.0.1"
+    },
+    "ci_after_heal": {
+      "target": "/Users/arjundevane/Desktop/SkillTree/skills",
+      "passed": true,
+      "integrity_ok": true,
+      "skills_checked": 5,
+      "skills_healthy": 5,
+      "rotted_skills": [],
+      "security_failures": [],
+      "test_reports": [
+        {
+          "skill_path": "cli/sed-bsd/hold-space-reverse.md",
+          "skill_id": "hold-space-reverse",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "cli/sed-bsd/sliding-window-dedup.md",
+          "skill_id": "sliding-window-dedup",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "data/jq-json.md",
+          "skill_id": "jq-json",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "data/sqlite-json-cte.md",
+          "skill_id": "sqlite-json-cte",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "math/dc-accumulator.md",
+          "skill_id": "dc-accumulator",
+          "version": "1.0.1",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        }
+      ],
+      "lint_reports": [
+        {
+          "path": "cli/sed-bsd/hold-space-reverse.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "cli/sed-bsd/sliding-window-dedup.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/jq-json.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/sqlite-json-cte.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "math/dc-accumulator.md",
+          "passed": true,
+          "findings": []
+        }
+      ]
+    },
+    "post_heal_heldout_trace": {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "math/dc-accumulator.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 4,
+      "total_leaves_in_tree": 5,
+      "routing_tokens": 720,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1351,
+      "completion_tokens": 57,
+      "elapsed_s": 8.43,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "0 sa\n10 sn\n[\n  la ln 2 ^ + sa\n  ln 1 - sn\n  0 ln >m\n] sm\nlmx\nla p",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    "pack_v1_0_1": {
+      "archive": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.1.skillpack",
+      "manifest": {
+        "schema_version": "1.0",
+        "pack_name": "unix-dsl-pack",
+        "version": "1.0.1",
+        "created_at": "2026-12-30T03:10:30Z",
+        "subtree": ".",
+        "verified_at_pack": true,
+        "skill_count": 5,
+        "skills": [
+          {
+            "id": "hold-space-reverse",
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "runtime": "sed",
+            "version": "1.0.0",
+            "instruction_tokens": 402,
+            "test_count": 1
+          },
+          {
+            "id": "sliding-window-dedup",
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "runtime": "sed",
+            "version": "1.0.0",
+            "instruction_tokens": 354,
+            "test_count": 1
+          },
+          {
+            "id": "jq-json",
+            "path": "data/jq-json.md",
+            "runtime": "jq",
+            "version": "1.0.0",
+            "instruction_tokens": 346,
+            "test_count": 1
+          },
+          {
+            "id": "sqlite-json-cte",
+            "path": "data/sqlite-json-cte.md",
+            "runtime": "sqlite3",
+            "version": "1.0.0",
+            "instruction_tokens": 500,
+            "test_count": 1
+          },
+          {
+            "id": "dc-accumulator",
+            "path": "math/dc-accumulator.md",
+            "runtime": "dc",
+            "version": "1.0.1",
+            "instruction_tokens": 340,
+            "test_count": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "_base.md",
+            "sha256": "9b6a3910eb20a28f67c70bd15b053f6a98684064b9b5bc115937dbf69bcb91ac",
+            "bytes": 270
+          },
+          {
+            "path": "_index.md",
+            "sha256": "4fb22466027ac2c1f5c029c71ff5ee4357d70ba83c7812002522d3e6635b6afe",
+            "bytes": 468
+          },
+          {
+            "path": "cli/_base.md",
+            "sha256": "711cb0aeb8fcf72f778cee05e977b8122ea4189e79577564f79ba48c5ed84a79",
+            "bytes": 157
+          },
+          {
+            "path": "cli/_index.md",
+            "sha256": "52c16710e076d4a123258975c2cd57390d1e60c38a62aa0593887a641f8f9062",
+            "bytes": 196
+          },
+          {
+            "path": "cli/sed-bsd/_index.md",
+            "sha256": "ba1098f04b6db6a525191e28fcc3d9cb6bdca648470b6301c41b47401bdc863d",
+            "bytes": 521
+          },
+          {
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "sha256": "22cca65133cbe23a6c817514114e6807654f85e539792f4273cc9ec2ae6f67fb",
+            "bytes": 2430
+          },
+          {
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "sha256": "eeda15910f5324b07eb4c4dbdfae5024f3e77fbb357adfe9c841c5ce9535ae1f",
+            "bytes": 2302
+          },
+          {
+            "path": "data/_base.md",
+            "sha256": "e8829e6ba5e2282b24a6835395327e468e402093bbbdc835f35c2382b7c72e44",
+            "bytes": 146
+          },
+          {
+            "path": "data/_index.md",
+            "sha256": "9af5aecdfa4e404fcdbe2b39fc1f507ebb5c4fdfda5bc8634f93dc4364b1473d",
+            "bytes": 478
+          },
+          {
+            "path": "data/jq-json.md",
+            "sha256": "8558795a1bcbcfbe67ba75d19bc9bf989b2d6af5cc5a2fd3726711a82b261e0e",
+            "bytes": 3140
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "sha256": "44f50c7fad4eac0701f8e2e236d1dbdba8dd9e0e1c555162b8c33fad5d388aaa",
+            "bytes": 3665
+          },
+          {
+            "path": "math/_base.md",
+            "sha256": "600892eee46b1bf3cf1e0d508e77fbcc84241593c11464a9a4b3b06245234a92",
+            "bytes": 154
+          },
+          {
+            "path": "math/_index.md",
+            "sha256": "ad3b8f5bf2015ec63d580517f9255b69b4ab3119b8ca53f0497e831cd3205236",
+            "bytes": 218
+          },
+          {
+            "path": "math/dc-accumulator.md",
+            "sha256": "341e9573f71f7c80baf424296c0b1bfda6b77d7facd66ce2b500258fbde8b402",
+            "bytes": 2308
+          }
+        ]
+      },
+      "verify": {
+        "target": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.1.skillpack",
+        "passed": true,
+        "integrity_ok": true,
+        "skills_checked": 5,
+        "skills_healthy": 5,
+        "rotted_skills": [],
+        "security_failures": [],
+        "test_reports": [
+          {
+            "skill_path": "cli/sed-bsd/hold-space-reverse.md",
+            "skill_id": "hold-space-reverse",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "cli/sed-bsd/sliding-window-dedup.md",
+            "skill_id": "sliding-window-dedup",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/jq-json.md",
+            "skill_id": "jq-json",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/sqlite-json-cte.md",
+            "skill_id": "sqlite-json-cte",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "math/dc-accumulator.md",
+            "skill_id": "dc-accumulator",
+            "version": "1.0.1",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          }
+        ],
+        "lint_reports": [
+          {
+            "path": "cli/sed-bsd/hold-space-reverse.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "cli/sed-bsd/sliding-window-dedup.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/jq-json.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "math/dc-accumulator.md",
+            "passed": true,
+            "findings": []
+          }
+        ]
+      }
+    }
+  }
+}

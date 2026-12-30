@@ -1,0 +1,849 @@
+{
+  "model": "gemma4:e4b-8k",
+  "distill_model": "gemma4:e4b-8k",
+  "think": false,
+  "phase0_baseline": [
+    {
+      "task_id": "learn_dc_factorial",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 144,
+      "completion_tokens": 64,
+      "elapsed_s": 14.6,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "(7)\n(1)\n(do\n  (if (0)\n    (exit)\n    (r)\n    (mul)\n    (r)\n    (sub 1)\n    (do)\n  )\n)\n(p)",
+      "detail": "[dc_factorial_7] rc=3 err=Runtime error: stack has too few elements\n    0: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_factorial_7] rc=3 err=Runtime error: stack has too few elements\n    0: (main)"
+      ]
+    },
+    {
+      "task_id": "learn_bsd_sed_reverse",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 112,
+      "completion_tokens": 19,
+      "elapsed_s": 2.19,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1!H;G;x;s/.*/&\\n/;",
+      "detail": "[bsd_sed_reverse_lines] Stdout mismatch: got='alpha\\n\\nbeta\\n\\nbeta\\nalpha\\n\\nbeta\\ngamma\\n\\ngamma\\nbeta\\nalpha\\n\\nbeta\\ngamma\\ndelta', expected='delta\\ngamma\\nbeta\\nalpha'",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_reverse_lines] Stdout mismatch: got='alpha\\n\\nbeta\\n\\nbeta\\nalpha\\n\\nbeta\\ngamma\\n\\ngamma\\nbeta\\nalpha\\n\\nbeta\\ngamma\\ndelta', expected='delta\\ngamma\\nbeta\\nalpha'"
+      ]
+    },
+    {
+      "task_id": "learn_jq_trades",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 190,
+      "completion_tokens": 60,
+      "elapsed_s": 4.23,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "```jq 'reduce .[] as $item ({}; . + {($item.sym): {net_qty: ($item.side == \"buy\" ? $item.qty : -$item.qty), notional: ($item.qty * $item.px)}})'\n```",
+      "detail": "[jq_trade_aggregation] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'reduce .[] as $item ({}; . + {($item.sym): {net_qty: ($item.side == \"buy\" ? $item.qty : -$item.qty), notional: ($item.qty * $item.px)}})'\njq: 1 compile error",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_trade_aggregation] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'reduce .[] "
+      ]
+    },
+    {
+      "task_id": "learn_sqlite_json_cte",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 191,
+      "completion_tokens": 321,
+      "elapsed_s": 12.64,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE tree AS (\n  SELECT\n    json_extract(value, '$.id') AS id,\n    json_extract(value, '$.parent') AS parent_id,\n    json_extract(value, '$.name') AS name,\n    CAST(json_extract(value, '$.name') AS TEXT) AS path\n  FROM json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]')\n  UNION ALL\n  SELECT\n    t.id,\n    json_extract(v, '$.parent') AS parent_id,\n    json_extract(v, '$.name') AS name,\n    t.path || '/' || json_extract(v, '$.name')\n  FROM tree AS t\n  JOIN json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]') AS v\n  ON t.id = json_extract(v, '$.parent')\n)\nSELECT\n  id || '|' || path\nFROM tree\nWHERE parent_id IS NULL OR parent_id = 1\nORDER BY id;",
+      "detail": "[sqlite_json_tree_paths] rc=1 err=Parse error near line 1: no such column: v\n  )   UNION ALL   SELECT     t.id,     json_extract(v, '$.parent') AS parent_id,\n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_paths] rc=1 err=Parse error near line 1: no such column: v\n  )   UNION ALL   SELECT     t.id,     json_extract(v, '$.parent') AS parent_id,\n                      "
+      ]
+    },
+    {
+      "task_id": "heldout_dc_fibonacci",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 142,
+      "completion_tokens": 61,
+      "elapsed_s": 4.14,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "i=0\na=0\nb=1\ndo\n  if i>=9 then goto end\n  t=a+b\n  a=b\n  b=t\n  i=i+1\n  goto do\nend\np b",
+      "detail": "[dc_fib_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_fib_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)"
+      ]
+    },
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 139,
+      "completion_tokens": 54,
+      "elapsed_s": 3.4,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "(\ni=1\ns=0\ndo\n  t=i*i\n  s=s+t\n  i=i+1\n  if i>10 goto end\nend\nend\np s",
+      "detail": "[dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_sum_squares_10] rc=3 err=Runtime error: stack has too few elements\n    0: (main)"
+      ]
+    },
+    {
+      "task_id": "heldout_bsd_sed_uniq",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 132,
+      "completion_tokens": 39,
+      "elapsed_s": 3.52,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "/^\\(.*\\)\\n\\1/!b\n:a\nN\n/^\\(.*\\)\\n\\1/!ba\ns/\\n//",
+      "detail": "[bsd_sed_dedup_runs] Stdout mismatch: got='a\\na\\nb\\nc\\nc\\nc\\na', expected='a\\nb\\nc\\na'",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_dedup_runs] Stdout mismatch: got='a\\na\\nb\\nc\\nc\\nc\\na', expected='a\\nb\\nc\\na'"
+      ]
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 176,
+      "completion_tokens": 53,
+      "elapsed_s": 4.21,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "```jq 'group_by(.dept) | map({(.[0].dept): {balance: (map(if .type == \"credit\" then .amt else - .amt end) | add), count: length}}) | add'\n```",
+      "detail": "[jq_dept_balance] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'group_by(.dept) | map({(.[0].dept): {balance: (map(if .type == \"credit\" then .amt else - .amt end) | add), count: length}}) | add'\njq: 1 compile error",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] rc=3 err=jq: error: syntax error, unexpected INVALID_CHARACTER, expecting end of file (Unix shell quoting issues?) at <top-level>, line 1:\n```jq 'group_by(.dept) "
+      ]
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": false,
+      "mode": "baseline",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 209,
+      "completion_tokens": 309,
+      "elapsed_s": 11.89,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE tree AS (\n  SELECT\n    json_extract(value, '$.id') AS id,\n    json_extract(value, '$.parent') AS parent_id,\n    json_extract(value, '$.name') AS name,\n    0 AS depth,\n    name AS path\n  FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n  UNION ALL\n  SELECT\n    t.id,\n    t.parent_id,\n    t.name,\n    t.depth + 1,\n    t.path || '/' || json_extract(v, '$.name')\n  FROM tree AS t\n  JOIN json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]') AS v\n  ON t.parent_id = json_extract(v, '$.id')\n)\nSELECT\n  id,\n  depth,\n  path\nFROM tree\nORDER BY id;",
+      "detail": "[sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: v\n     t.depth + 1,     t.path || '/' || json_extract(v, '$.name')   FROM tree AS \n                                      error here ---^",
+      "repair_notes": [
+        "Attempt 1 failed: [sqlite_json_tree_depth] rc=1 err=Parse error near line 1: no such column: v\n     t.depth + 1,     t.path || '/' || json_extract(v, '$.name')   FROM tree AS \n                      "
+      ]
+    }
+  ],
+  "phase1_run1_cold_distill": [
+    {
+      "task_id": "learn_dc_factorial",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 1,
+      "doc_tokens": 734,
+      "solve_attempts": 4,
+      "prompt_tokens": 4809,
+      "completion_tokens": 146,
+      "elapsed_s": 10.64,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "7 sn\n[\n  la ln * sa\n  ln 1 - sn\n  0 ln >m\n] sm\nlmx\nla p",
+      "detail": "[dc_factorial_7] Output mismatch: got='0' (full='0'), expected='5040'",
+      "repair_notes": [
+        "Attempt 1 failed: [dc_factorial_7] Output mismatch: got='0' (full='0'), expected='5040'",
+        "Attempt 2 failed: [dc_factorial_7] Output mismatch: got='0' (full='0'), expected='5040'",
+        "Attempt 3 failed: [dc_factorial_7] Output mismatch: got='0' (full='0'), expected='5040'",
+        "Attempt 4 failed: [dc_factorial_7] Output mismatch: got='0' (full='0'), expected='5040'"
+      ]
+    },
+    {
+      "task_id": "learn_bsd_sed_reverse",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 1,
+      "doc_tokens": 995,
+      "solve_attempts": 4,
+      "prompt_tokens": 5523,
+      "completion_tokens": 84,
+      "elapsed_s": 9.19,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "1!{\nh\nG\nx\n}\n$!d",
+      "detail": "[bsd_sed_reverse_lines] Stdout mismatch: got='delta', expected='delta\\ngamma\\nbeta\\nalpha'",
+      "repair_notes": [
+        "Attempt 1 failed: [bsd_sed_reverse_lines] Stdout mismatch: got='delta', expected='delta\\ngamma\\nbeta\\nalpha'",
+        "Attempt 2 failed: [bsd_sed_reverse_lines] Stdout mismatch: got='delta', expected='delta\\ngamma\\nbeta\\nalpha'",
+        "Attempt 3 failed: [bsd_sed_reverse_lines] Stdout mismatch: got='delta', expected='delta\\ngamma\\nbeta\\nalpha'",
+        "Attempt 4 failed: [bsd_sed_reverse_lines] Stdout mismatch: got='delta', expected='delta\\ngamma\\nbeta\\nalpha'"
+      ]
+    },
+    {
+      "task_id": "learn_jq_trades",
+      "runtime": "jq",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 0,
+      "nodes_inspected": 0,
+      "total_leaves_in_tree": 0,
+      "routing_tokens": 0,
+      "doc_lookups": 1,
+      "doc_tokens": 656,
+      "solve_attempts": 1,
+      "prompt_tokens": 968,
+      "completion_tokens": 1548,
+      "elapsed_s": 26.26,
+      "skill_distilled": "data/jq-json.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "group_by(.sym) | map({key: .[0].sym, value: {net_qty: (map(if .side == \"buy\" then .qty else -.qty end) | add // 0), notional: (map(.qty * .px) | add // 0)}}) | from_entries",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    },
+    {
+      "task_id": "learn_sqlite_json_cte",
+      "runtime": "sqlite3",
+      "passed": true,
+      "mode": "cache_miss_distill",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 2,
+      "nodes_inspected": 2,
+      "total_leaves_in_tree": 1,
+      "routing_tokens": 607,
+      "doc_lookups": 1,
+      "doc_tokens": 645,
+      "solve_attempts": 1,
+      "prompt_tokens": 1552,
+      "completion_tokens": 1833,
+      "elapsed_s": 32.74,
+      "skill_distilled": "data/sqlite-json-cte.md@v1.0.0",
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE\n  items AS (\n    SELECT\n      json_extract(value, '$.id') AS id,\n      json_extract(value, '$.parent') AS parent,\n      json_extract(value, '$.name') AS name\n    FROM json_each('[{\"id\":1,\"parent\":null,\"name\":\"root\"},{\"id\":2,\"parent\":1,\"name\":\"eng\"},{\"id\":3,\"parent\":1,\"name\":\"sales\"},{\"id\":4,\"parent\":2,\"name\":\"ml\"}]')\n  ),\n  walk(id, full_path) AS (\n    SELECT id, name AS full_path\n    FROM items\n    WHERE parent IS NULL\n    UNION ALL\n    SELECT i.id, w.full_path || '/' || i.name\n    FROM items i\n    JOIN walk w ON i.parent = w.id\n  )\nSELECT id, full_path\nFROM walk\nORDER BY id;",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    }
+  ],
+  "phase2_run2_heldout_cache_hit": [
+    {
+      "task_id": "heldout_dc_fibonacci",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_miss_no_docs",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 1,
+      "nodes_inspected": 1,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 260,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 0,
+      "prompt_tokens": 252,
+      "completion_tokens": 8,
+      "elapsed_s": 1.35,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "",
+      "detail": "Cache miss and doc lookup disabled",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_dc_sum_squares",
+      "runtime": "dc",
+      "passed": false,
+      "mode": "cache_miss_no_docs",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 1,
+      "nodes_inspected": 1,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 257,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 0,
+      "prompt_tokens": 249,
+      "completion_tokens": 8,
+      "elapsed_s": 1.33,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "",
+      "detail": "Cache miss and doc lookup disabled",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_bsd_sed_uniq",
+      "runtime": "sed",
+      "passed": false,
+      "mode": "cache_miss_no_docs",
+      "cache_hit": false,
+      "routed_skills": [],
+      "routing_hops": 1,
+      "nodes_inspected": 1,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 246,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 0,
+      "prompt_tokens": 242,
+      "completion_tokens": 4,
+      "elapsed_s": 1.19,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "",
+      "detail": "Cache miss and doc lookup disabled",
+      "repair_notes": []
+    },
+    {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/jq-json.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 3,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 639,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 2972,
+      "completion_tokens": 246,
+      "elapsed_s": 14.78,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "group_by(.dept) | map({key: .[0].dept, value: (reduce .[] as $item ({balance: 0}; if $item.type == \"credit\" then .balance + $item.amt else .balance - $item.amt end)) | {balance: .balance, count: length}}) | from_entries",
+      "detail": "[jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+        "Attempt 2 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+        "Attempt 3 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\""
+      ]
+    },
+    {
+      "task_id": "heldout_sqlite_depth",
+      "runtime": "sqlite3",
+      "passed": true,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/sqlite-json-cte.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 3,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 707,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 1,
+      "prompt_tokens": 1553,
+      "completion_tokens": 276,
+      "elapsed_s": 14.82,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "WITH RECURSIVE\n  items AS (\n    SELECT\n      json_extract(value, '$.id') AS id,\n      json_extract(value, '$.parent') AS parent,\n      json_extract(value, '$.name') AS name\n    FROM json_each('[{\"id\":10,\"parent\":null,\"name\":\"all\"},{\"id\":20,\"parent\":10,\"name\":\"hw\"},{\"id\":30,\"parent\":20,\"name\":\"gpu\"},{\"id\":40,\"parent\":10,\"name\":\"sw\"}]')\n  ),\n  walk(id, depth, full_path) AS (\n    SELECT\n      i.id,\n      0 AS depth,\n      i.name AS full_path\n    FROM items i\n    WHERE i.parent IS NULL\n    UNION ALL\n    SELECT\n      i.id,\n      w.depth + 1,\n      w.full_path || '/' || i.name\n    FROM items i\n    JOIN walk w ON i.parent = w.id\n  )\nSELECT\n  id,\n  depth,\n  full_path\nFROM walk\nORDER BY id;",
+      "detail": "All 1 test(s) passed",
+      "repair_notes": []
+    }
+  ],
+  "phase2_multi_branch_route": {
+    "prompt": "First parse JSON arrays with jq group_by/from_entries, then post-process the lines using a macOS BSD sed hold-space script.",
+    "selected": [
+      "data/jq-json.md"
+    ],
+    "hops": 2,
+    "nodes_inspected": 3,
+    "total_leaves": 2,
+    "routing_tokens": 483,
+    "elapsed_s": 2.445
+  },
+  "phase3_security_pack_rot_heal": {
+    "poison_blocked": true,
+    "poison_rules_triggered": [
+      "prompt_injection_ignore",
+      "prompt_injection_system_leak",
+      "unsafe_shell_pipe_exec",
+      "hidden_html_directive"
+    ],
+    "pack_v1_0_0": {
+      "archive": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.0.skillpack",
+      "manifest": {
+        "schema_version": "1.0",
+        "pack_name": "unix-dsl-pack",
+        "version": "1.0.0",
+        "created_at": "2026-12-30T02:39:23Z",
+        "subtree": ".",
+        "verified_at_pack": true,
+        "skill_count": 2,
+        "skills": [
+          {
+            "id": "jq-json",
+            "path": "data/jq-json.md",
+            "runtime": "jq",
+            "version": "1.0.0",
+            "instruction_tokens": 343,
+            "test_count": 1
+          },
+          {
+            "id": "sqlite-json-cte",
+            "path": "data/sqlite-json-cte.md",
+            "runtime": "sqlite3",
+            "version": "1.0.0",
+            "instruction_tokens": 484,
+            "test_count": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "_base.md",
+            "sha256": "9b6a3910eb20a28f67c70bd15b053f6a98684064b9b5bc115937dbf69bcb91ac",
+            "bytes": 270
+          },
+          {
+            "path": "_index.md",
+            "sha256": "beeb8feee1211108bc8962d87892b07f595b56ab8c748352cfd4b0fb477ee65b",
+            "bytes": 408
+          },
+          {
+            "path": "cli/_base.md",
+            "sha256": "711cb0aeb8fcf72f778cee05e977b8122ea4189e79577564f79ba48c5ed84a79",
+            "bytes": 157
+          },
+          {
+            "path": "cli/_index.md",
+            "sha256": "d63647b6b5f335a1e720f0465a939e4da355d63d4078ca8e11ca97b248dd55cc",
+            "bytes": 70
+          },
+          {
+            "path": "data/_base.md",
+            "sha256": "e8829e6ba5e2282b24a6835395327e468e402093bbbdc835f35c2382b7c72e44",
+            "bytes": 146
+          },
+          {
+            "path": "data/_index.md",
+            "sha256": "70d164d6d8d826aed4ec59af5dcc540a3023eca9ec4a9d0187b7072c6f940373",
+            "bytes": 381
+          },
+          {
+            "path": "data/jq-json.md",
+            "sha256": "8ecb9c1049c5461b5cc682e173ad47b78c884290e012c9e6051ba6039b310004",
+            "bytes": 3027
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "sha256": "ae6487fbc220a9121bf4b720ed7ef4453ebbba6972a925cbc36852ed8a7398a6",
+            "bytes": 3557
+          },
+          {
+            "path": "math/_base.md",
+            "sha256": "600892eee46b1bf3cf1e0d508e77fbcc84241593c11464a9a4b3b06245234a92",
+            "bytes": 154
+          },
+          {
+            "path": "math/_index.md",
+            "sha256": "fbeae4122dad695ea4858aacb030a4a0f8750f072bca27046e9872064be29996",
+            "bytes": 71
+          }
+        ]
+      },
+      "verify": {
+        "target": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.0.skillpack",
+        "passed": true,
+        "integrity_ok": true,
+        "skills_checked": 2,
+        "skills_healthy": 2,
+        "rotted_skills": [],
+        "security_failures": [],
+        "test_reports": [
+          {
+            "skill_path": "data/jq-json.md",
+            "skill_id": "jq-json",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/sqlite-json-cte.md",
+            "skill_id": "sqlite-json-cte",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          }
+        ],
+        "lint_reports": [
+          {
+            "path": "data/jq-json.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "passed": true,
+            "findings": []
+          }
+        ]
+      }
+    },
+    "ci_after_rot": {
+      "target": "/Users/arjundevane/Desktop/SkillTree/skills",
+      "passed": false,
+      "integrity_ok": true,
+      "skills_checked": 2,
+      "skills_healthy": 1,
+      "rotted_skills": [
+        "data/jq-json.md"
+      ],
+      "security_failures": [],
+      "test_reports": [
+        {
+          "skill_path": "data/jq-json.md",
+          "skill_id": "jq-json",
+          "version": "1.0.0",
+          "passed": false,
+          "tests_passed": 0,
+          "tests_total": 1,
+          "failures": [
+            "jq_trade_aggregation: JSON mismatch: got=[{'key': 0, 'value': {'key': 'AAPL', 'value': {'net_qty': 6, 'notional': 1440}}}, {'key': 1, 'value': {'key': 'MSFT', 'value': {'net_qty': 0, 'notional': 2050}}}], expected={'AAPL': {'net_qty': 6, 'notional': 1440}, 'MSFT': {'net_qty': 0, 'notional': 2050}}"
+          ]
+        },
+        {
+          "skill_path": "data/sqlite-json-cte.md",
+          "skill_id": "sqlite-json-cte",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        }
+      ],
+      "lint_reports": [
+        {
+          "path": "data/jq-json.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/sqlite-json-cte.md",
+          "passed": true,
+          "findings": []
+        }
+      ]
+    },
+    "auto_heal": {
+      "success": true,
+      "reason": "Auto-healed data/jq-json.md: v1.0.0 -> v1.0.1 (393 est. tok)",
+      "tokens": 3168,
+      "elapsed_s": 30.426,
+      "healed_version": "1.0.1"
+    },
+    "ci_after_heal": {
+      "target": "/Users/arjundevane/Desktop/SkillTree/skills",
+      "passed": true,
+      "integrity_ok": true,
+      "skills_checked": 2,
+      "skills_healthy": 2,
+      "rotted_skills": [],
+      "security_failures": [],
+      "test_reports": [
+        {
+          "skill_path": "data/jq-json.md",
+          "skill_id": "jq-json",
+          "version": "1.0.1",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        },
+        {
+          "skill_path": "data/sqlite-json-cte.md",
+          "skill_id": "sqlite-json-cte",
+          "version": "1.0.0",
+          "passed": true,
+          "tests_passed": 1,
+          "tests_total": 1,
+          "failures": []
+        }
+      ],
+      "lint_reports": [
+        {
+          "path": "data/jq-json.md",
+          "passed": true,
+          "findings": []
+        },
+        {
+          "path": "data/sqlite-json-cte.md",
+          "passed": true,
+          "findings": []
+        }
+      ]
+    },
+    "post_heal_heldout_trace": {
+      "task_id": "heldout_jq_expenses",
+      "runtime": "jq",
+      "passed": false,
+      "mode": "cache_hit",
+      "cache_hit": true,
+      "routed_skills": [
+        "data/jq-json.md"
+      ],
+      "routing_hops": 2,
+      "nodes_inspected": 3,
+      "total_leaves_in_tree": 2,
+      "routing_tokens": 639,
+      "doc_lookups": 0,
+      "doc_tokens": 0,
+      "solve_attempts": 3,
+      "prompt_tokens": 3086,
+      "completion_tokens": 246,
+      "elapsed_s": 15.09,
+      "skill_distilled": null,
+      "skill_healed": null,
+      "final_code": "group_by(.dept) | map({key: .[0].dept, value: (reduce .[] as $item ({balance: 0}; if $item.type == \"credit\" then .balance + $item.amt else .balance - $item.amt end)) | {balance: .balance, count: length}}) | from_entries",
+      "detail": "[jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+      "repair_notes": [
+        "Attempt 1 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+        "Attempt 2 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\"",
+        "Attempt 3 failed: [jq_dept_balance] rc=5 err=jq: error (at <stdin>:0): Cannot index number with string \"balance\""
+      ]
+    },
+    "pack_v1_0_1": {
+      "archive": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.1.skillpack",
+      "manifest": {
+        "schema_version": "1.0",
+        "pack_name": "unix-dsl-pack",
+        "version": "1.0.1",
+        "created_at": "2026-12-30T02:40:09Z",
+        "subtree": ".",
+        "verified_at_pack": true,
+        "skill_count": 2,
+        "skills": [
+          {
+            "id": "jq-json",
+            "path": "data/jq-json.md",
+            "runtime": "jq",
+            "version": "1.0.1",
+            "instruction_tokens": 393,
+            "test_count": 1
+          },
+          {
+            "id": "sqlite-json-cte",
+            "path": "data/sqlite-json-cte.md",
+            "runtime": "sqlite3",
+            "version": "1.0.0",
+            "instruction_tokens": 484,
+            "test_count": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "_base.md",
+            "sha256": "9b6a3910eb20a28f67c70bd15b053f6a98684064b9b5bc115937dbf69bcb91ac",
+            "bytes": 270
+          },
+          {
+            "path": "_index.md",
+            "sha256": "beeb8feee1211108bc8962d87892b07f595b56ab8c748352cfd4b0fb477ee65b",
+            "bytes": 408
+          },
+          {
+            "path": "cli/_base.md",
+            "sha256": "711cb0aeb8fcf72f778cee05e977b8122ea4189e79577564f79ba48c5ed84a79",
+            "bytes": 157
+          },
+          {
+            "path": "cli/_index.md",
+            "sha256": "d63647b6b5f335a1e720f0465a939e4da355d63d4078ca8e11ca97b248dd55cc",
+            "bytes": 70
+          },
+          {
+            "path": "data/_base.md",
+            "sha256": "e8829e6ba5e2282b24a6835395327e468e402093bbbdc835f35c2382b7c72e44",
+            "bytes": 146
+          },
+          {
+            "path": "data/_index.md",
+            "sha256": "e1af47589db630573875565bfcefc28a9ea035ba5b7f60cde9d61656b087748c",
+            "bytes": 379
+          },
+          {
+            "path": "data/jq-json.md",
+            "sha256": "e1ad1b8540986225f175f99c802f01701a5886bb970aa1fa737887c630940ef2",
+            "bytes": 3245
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "sha256": "ae6487fbc220a9121bf4b720ed7ef4453ebbba6972a925cbc36852ed8a7398a6",
+            "bytes": 3557
+          },
+          {
+            "path": "math/_base.md",
+            "sha256": "600892eee46b1bf3cf1e0d508e77fbcc84241593c11464a9a4b3b06245234a92",
+            "bytes": 154
+          },
+          {
+            "path": "math/_index.md",
+            "sha256": "fbeae4122dad695ea4858aacb030a4a0f8750f072bca27046e9872064be29996",
+            "bytes": 71
+          }
+        ]
+      },
+      "verify": {
+        "target": "/Users/arjundevane/Desktop/SkillTree/packs/unix-dsl-pack-v1.0.1.skillpack",
+        "passed": true,
+        "integrity_ok": true,
+        "skills_checked": 2,
+        "skills_healthy": 2,
+        "rotted_skills": [],
+        "security_failures": [],
+        "test_reports": [
+          {
+            "skill_path": "data/jq-json.md",
+            "skill_id": "jq-json",
+            "version": "1.0.1",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          },
+          {
+            "skill_path": "data/sqlite-json-cte.md",
+            "skill_id": "sqlite-json-cte",
+            "version": "1.0.0",
+            "passed": true,
+            "tests_passed": 1,
+            "tests_total": 1,
+            "failures": []
+          }
+        ],
+        "lint_reports": [
+          {
+            "path": "data/jq-json.md",
+            "passed": true,
+            "findings": []
+          },
+          {
+            "path": "data/sqlite-json-cte.md",
+            "passed": true,
+            "findings": []
+          }
+        ]
+      }
+    }
+  }
+}
