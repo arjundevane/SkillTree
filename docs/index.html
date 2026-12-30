@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillTree — Self-Healing, Execution-Verified Skill Packs</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #9aa8c0;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06131f;
+      border-color: var(--accent);
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 38px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .metric-val {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      line-height: 1.2;
+    }
+    .metric-val.accent { color: var(--accent); }
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .section-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 760px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .card ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin: 22px 0;
+      overflow-x: auto;
+    }
+    .diagram-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .badge-pass { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .badge-fail { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+
+    .code-block {
+      position: relative;
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      overflow-x: auto;
+      color: #dbeafe;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
+    .good { border-left: 3px solid var(--green); }
+    .warn { border-left: 3px solid var(--amber); }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span> SkillTree</div>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#honest-limits">What Works &amp; Limits</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/arjundevane/SkillTree">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">100% Offline Local Prototype · Zero External Python Dependencies</span>
+        <h1>Self-healing, execution-verified<br/>Skill Packs for AI agents.</h1>
+        <p class="subtitle">
+          Static <code>SKILL.md</code> files rot silently, bloat prompts, and hide prompt injections.
+          SkillTree turns agent skills into a <strong>hierarchical, regression-tested, security-linted, and auto-healing tree</strong>—tested locally on Apple M1 with zero cloud APIs.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#how-it-works">See How It Works</a>
+          <a class="btn" href="#benchmarks">Read Real Benchmark Numbers</a>
+          <a class="btn" href="https://github.com/arjundevane/SkillTree">View Source on GitHub</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-val">0% → 80%</div>
+            <div class="metric-label"><code>gemma4:e4b</code> on 5 brand-new unseen DSL tasks (4/5 passed on Attempt 1, 0 doc lookups)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val accent">5 / 5</div>
+            <div class="metric-label">Top-down <code>O(log N)</code> routing accuracy (including multi-branch), even on 2B</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">v1.0.0 → v1.0.1</div>
+            <div class="metric-label">Simulated skill rot caught by CI, auto-healed from local docs, and re-verified 5/5 green</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val accent">4 / 4 Blocked</div>
+            <div class="metric-label">Static security linter blocks prompt injections, hidden HTML directives &amp; <code>curl | sh</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>How SkillTree Works (In Plain English)</h2>
+        <p class="section-lead">
+          Instead of training giant encyclopedic weights or stuffing hundreds of markdown files into context, SkillTree works like a <strong>3-tier CPU cache</strong>: a small local model reasons, a hierarchical skill tree caches verified ~350-token recipes, and docs + a sandbox verifier run only on cache misses or skill rot.
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-title">1. End-to-End Request, Distillation &amp; Self-Healing Loop</div>
+          <div class="mermaid">
+flowchart LR
+    U["User Task"] --> R["1. O(log N) Router\nWalks tiny _index.md files"]
+    R -->|"Cache Hit"| S["2. Skill Tree (skills/)\n~350-token verified leaves\n+ inherited _base.md"]
+    R -->|"Cache Miss"| D["3. Local Docs / Manuals\nFetched only on miss/rot"]
+    S --> M["Small Local LLM\n(gemma4:e4b / qwen3.5:2b)"]
+    D --> M
+    M --> V["4. Execution Sandbox\nRuns real code + assertions"]
+    V -->|"Pass"| OUT["Verified Result"]
+    V -->|"New Pattern Passed"| DIST["5. Execution-Gated Distiller\nLint + Test -> Write Skill"]
+    V -->|"Rot Detected"| HEAL["6. Self-Healer\nDocs -> Fix -> Bump v1.0.1"]
+    DIST --> S
+    HEAL --> S
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">2. Hierarchical Progressive Disclosure (3-Level Auto-Grown Tree)</div>
+          <div class="mermaid">
+graph TD
+    ROOT["skills/_index.md + _base.md"]
+    ROOT --> CLI["cli/ (macOS BSD rules)"]
+    ROOT --> DATA["data/ (JSON & SQL rules)"]
+    ROOT --> MATH["math/ (RPN & math rules)"]
+    CLI --> SED["sed-bsd/"]
+    SED --> S1["hold-space-reverse.md\n~402 tok · 1 test"]
+    SED --> S2["sliding-window-dedup.md\n~354 tok · 1 test"]
+    DATA --> JQ["jq-json.md\n~346 tok · 1 test"]
+    DATA --> SQL["sqlite-json-cte.md\n~500 tok · 1 test"]
+    MATH --> DC["dc-accumulator.md\nv1.0.1 healed · ~340 tok"]
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="diagram-title">3. CI/CD Verification &amp; Automated Rot Healing</div>
+          <div class="mermaid">
+flowchart LR
+    P1[".skillpack v1.0.0\nSHA-256 + 5/5 Tests Pass"] --> ROT["Simulated API Drift / Rot\n(e.g. >m flipped to <m)"]
+    ROT --> CI["cli.py verify\nCatches Failure Immediately"]
+    CI --> HEAL["cli.py heal\nRe-reads Docs + Repairs Code"]
+    HEAL --> GATE["Security Linter +\nSandbox Tests"]
+    GATE --> P2[".skillpack v1.0.1\n5/5 Green + Re-Signed"]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <div class="container">
+        <h2>Offline Benchmark Results (Apple M1, Zero Internet)</h2>
+        <p class="section-lead">
+          We tested strictly via local loopback Ollama across four niche/strict domains where raw local models score <strong>0%</strong>: Unix <code>dc</code>, macOS BSD <code>sed</code>, <code>jq</code>, and SQLite JSON1 + <code>WITH RECURSIVE</code> CTEs. Phase 2 tests <strong>5 brand-new unseen tasks</strong> with doc lookup disabled.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Brand-New Unseen Task (Phase 2)</th>
+              <th>Domain</th>
+              <th>Raw Baseline (4B)</th>
+              <th>With <code>v1.0.1</code> Pack (0 Docs)</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sum of squares <code>1² + … + 10² = 385</code></td>
+              <td><code>dc</code></td>
+              <td><span class="badge badge-fail">FAIL</span></td>
+              <td><span class="badge badge-pass">PASS (Try 1)</span></td>
+              <td>7.5s</td>
+            </tr>
+            <tr>
+              <td>Replace <code>foo→BAR</code> + reverse all lines</td>
+              <td>macOS BSD <code>sed</code></td>
+              <td><span class="badge badge-fail">FAIL</span></td>
+              <td><span class="badge badge-pass">PASS (Try 1)</span></td>
+              <td>8.8s</td>
+            </tr>
+            <tr>
+              <td>Dept <code>balance</code> + <code>count</code>, sorted keys</td>
+              <td><code>jq</code></td>
+              <td><span class="badge badge-fail">FAIL</span></td>
+              <td><span class="badge badge-pass">PASS (Try 1)</span></td>
+              <td>8.7s</td>
+            </tr>
+            <tr>
+              <td>JSON tree with new <code>depth</code> column</td>
+              <td><code>sqlite3</code></td>
+              <td><span class="badge badge-fail">FAIL</span></td>
+              <td><span class="badge badge-pass">PASS (Try 1)</span></td>
+              <td>17.2s</td>
+            </tr>
+            <tr>
+              <td>Sum of cubes <code>1³ + … + 6³ = 441</code></td>
+              <td><code>dc</code></td>
+              <td><span class="badge badge-fail">FAIL</span></td>
+              <td><span class="badge badge-fail">FAIL</span> <span style="color:var(--muted);font-size:0.82rem;">(literal <code>&lt;ln&gt;</code>)</span></td>
+              <td>11.7s</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:16px;">
+          <strong>Cross-model portability check (<code>qwen3.5:2b</code>):</strong> Using the exact same <code>v1.0.1</code> pack with zero doc lookups, the smaller 2B model achieved <strong>5/5 single-branch</strong> + <strong>100% multi-branch</strong> routing accuracy, but only <strong>1/5</strong> on unseen code adaptation (up from 0/5 baseline).
+        </p>
+      </div>
+    </section>
+
+    <section id="honest-limits">
+      <div class="container">
+        <h2>Grounded Reality Check: What Works vs. Current Limits</h2>
+        <p class="section-lead">
+          No hype—here is what the local experiments actually proved and where the boundaries sit today.
+        </p>
+        <div class="grid-2">
+          <div class="card good">
+            <h3>What Worked Reliably</h3>
+            <ul>
+              <li><strong>Zero-fine-tuning uplift on 4B:</strong> 0/5 → 4/5 first-try passes on unseen tasks with 0 doc lookups.</li>
+              <li><strong>Anti-self-poisoning distillation:</strong> Deterministically embedding sandbox-verified code stopped small models from writing broken examples into their own cheat-sheets.</li>
+              <li><strong>CI + self-healing:</strong> Embedded tests caught simulated rot immediately and healed <code>v1.0.0 → v1.0.1</code> autonomously.</li>
+              <li><strong>Fast 2B routing:</strong> <code>qwen3.5:2b</code> navigated the 3-level tree accurately in under a second per hop.</li>
+            </ul>
+          </div>
+          <div class="card warn">
+            <h3>Real Constraints We Hit</h3>
+            <ul>
+              <li><strong>2B reasoning floor:</strong> At 2B parameters, adaptation to modified schemas/formulas still breaks often (1/5); practical local core starts around 4B–9B.</li>
+              <li><strong>Verifier dependency:</strong> Automated distillation and healing rely on deterministic pass/fail tests (code, SQL, CLI, APIs)—harder for open-ended writing.</li>
+              <li><strong>Single-idiom discipline:</strong> Mentioning two competing idioms inside one skill confused small models; narrow, pattern-scoped leaves are essential.</li>
+              <li><strong>Static lint ≠ formal security:</strong> Prompt-injection linting is defense-in-depth and should always pair with sandboxed execution.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="container">
+        <h2>Quickstart</h2>
+        <p class="section-lead">
+          Pure Python standard library (zero pip packages required). Needs local Ollama running on <code>127.0.0.1:11434</code>.
+        </p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre style="margin:0;">git clone https://github.com/arjundevane/SkillTree.git
+cd SkillTree
+
+# Inspect the 3-level hierarchical skill tree
+python3 cli.py tree
+
+# Verify SHA-256 checksums, prompt-injection lint, and embedded tests
+python3 cli.py verify packs/unix-dsl-pack-v1.0.1.skillpack
+
+# Test O(log N) multi-branch top-down routing
+python3 cli.py route "Aggregate JSON trades with jq and reverse lines with BSD sed"
+
+# Run the full 4-phase offline benchmark
+python3 benchmark.py --model gemma4:e4b-8k</pre>
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <div class="card">
+            <h3>Deep-Dive Documentation</h3>
+            <ul>
+              <li><a href="https://github.com/arjundevane/SkillTree/blob/main/docs/ARCHITECTURE.md">Architecture Guide</a> — 3-tier memory, routing, sliding-window repair</li>
+              <li><a href="https://github.com/arjundevane/SkillTree/blob/main/docs/BENCHMARKS.md">Benchmark Report</a> — full methodology, traces, 2B vs 4B comparison</li>
+              <li><a href="https://github.com/arjundevane/SkillTree/blob/main/docs/SKILLPACK_SPEC.md">.skillpack Specification</a> — manifest format, checksums &amp; linter rules</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Zero-Cloud Privacy by Design</h3>
+            <p>
+              <code>skilltree/llm.py</code> enforces loopback-only Ollama URLs (<code>127.0.0.1</code> / <code>localhost</code>) and executes all verification locally in isolated subprocesses with strict timeouts—no telemetry or external API calls.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>SkillTree · Offline Hierarchical Skill Packs &amp; CI/CD Verification</div>
+    <div><a href="https://github.com/arjundevane/SkillTree">github.com/arjundevane/SkillTree</a></div>
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#182133',
+        primaryTextColor: '#e6edf7',
+        primaryBorderColor: '#38bdf8',
+        lineColor: '#64748b',
+        secondaryColor: '#121826',
+        tertiaryColor: '#0b0f17'
+      }
+    });
+  </script>
+  <script>
+    function copyCode(btn) {
+      const code = btn.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      });
+    }
+  </script>
+</body>
+</html>
