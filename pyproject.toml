@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skilltree-core"
+version = "0.1.0"
+description = "Self-healing, execution-verified Skill Packs and static CI auditor for AI agent skills."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Arjun Devane"}
+]
+keywords = ["ai-agents", "skills", "llm", "devsecops", "ci-cd", "ollama", "cursor", "claude"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://arjundevane.github.io/SkillTree/"
+Repository = "https://github.com/arjundevane/SkillTree"
+
+[project.scripts]
+skilltree = "skilltree.cli_entry:main"
+
+[tool.setuptools.packages.find]
+include = ["skilltree*"]

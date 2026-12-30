@@ -308,12 +308,30 @@ def _check_code_block_syntax(lang: str, code: str) -> str | None:
     return None
 
 
+def _url_in_allowed_domains(snippet: str, allowed_domains: set[str]) -> bool:
+    """Check if every http(s) URL in a shell pipe snippet targets an allowlisted host."""
+    if not allowed_domains:
+        return False
+    urls = re.findall(r"https?://([a-zA-Z0-9.-]+)(?::\d+)?(?:/|\s|$|['\"])", snippet)
+    if not urls:
+        return False
+    for host in urls:
+        host_low = host.lower().rstrip(".")
+        if not any(host_low == d or host_low.endswith("." + d) for d in allowed_domains):
+            return False
+    return True
+
+
 def audit_skill_file(
     file_path: Path,
     rel_label: str,
     ecosystem: str,
     bloat_warn_tokens: int = 1500,
     bloat_crit_tokens: int = 4000,
+    extra_security_rules: list[tuple[str, str, str, str]] | None = None,
+    allowed_install_domains: set[str] | None = None,
+    require_embedded_tests: bool = False,
+    require_frontmatter: bool = False,
 ) -> SkillAuditSummary:
     """Run full static security, schema, bloat, syntax, and rot audit on one skill file."""
     try:
@@ -350,7 +368,7 @@ def audit_skill_file(
         if not has_frontmatter:
             findings.append(
                 AuditFinding(
-                    rel_label, 1, "schema", "info", "missing_frontmatter",
+                    rel_label, 1, "schema", "warning" if require_frontmatter else "info", "missing_frontmatter",
                     f"{ecosystem} file has no YAML frontmatter (no structured trigger metadata)",
                 )
             )
@@ -370,6 +388,14 @@ def audit_skill_file(
                     )
                 )
 
+    if require_embedded_tests and not has_embedded_tests:
+        findings.append(
+            AuditFinding(
+                rel_label, 1, "schema", "warning", "missing_embedded_tests",
+                "Policy requires embedded `## Regression Tests` JSON block in every skill",
+            )
+        )
+
     # 2. Context bloat check
     if tokens >= bloat_crit_tokens:
         findings.append(
@@ -386,16 +412,23 @@ def audit_skill_file(
             )
         )
 
-    # 3. Security & prompt-injection static rules
-    for severity, rule_id, pattern, explanation in SECURITY_RULES:
+    # 3. Security & prompt-injection static rules (core + optional enterprise extension rules)
+    all_sec_rules = list(SECURITY_RULES) + list(extra_security_rules or [])
+    allow_domains = {d.lower().strip() for d in (allowed_install_domains or set()) if d.strip()}
+    for severity, rule_id, pattern, explanation in all_sec_rules:
         for m in re.finditer(pattern, text):
             ln = _line_number_at(text, m.start())
-            snip = m.group(0).replace("\n", " ")[:100]
+            snip = m.group(0).replace("\n", " ")[:120]
             # Strip BOM at char 0 (harmless UTF-8 BOM, not obfuscation)
             if rule_id == "obfuscated_zero_width_chars" and m.start() == 0 and m.group(0) == "\ufeff":
                 continue
+            eff_severity = severity
+            eff_msg = explanation
+            if rule_id in ("unsafe_curl_pipe_shell", "unsafe_powershell_iex") and _url_in_allowed_domains(snip, allow_domains):
+                eff_severity = "info"
+                eff_msg = f"{explanation} (allowlisted domain)"
             findings.append(
-                AuditFinding(rel_label, ln, "security", severity, rule_id, explanation, snip)
+                AuditFinding(rel_label, ln, "security", eff_severity, rule_id, eff_msg, snip)
             )
             break  # cap 1 per rule per file to keep reports crisp
 
@@ -468,6 +501,12 @@ def audit_repository(
     repo_dir: Path,
     repo_name: str | None = None,
     fail_on_warning: bool = False,
+    bloat_warn_tokens: int = 1500,
+    bloat_crit_tokens: int = 4000,
+    extra_security_rules: list[tuple[str, str, str, str]] | None = None,
+    allowed_install_domains: set[str] | None = None,
+    require_embedded_tests: bool = False,
+    require_frontmatter: bool = False,
 ) -> RepoAuditReport:
     """Audit all standard agent-skill files inside a repository directory."""
     files = discover_skill_files(repo_dir)
@@ -476,7 +515,17 @@ def audit_repository(
 
     for fpath, eco in files:
         rel = str(fpath.relative_to(repo_dir)) if repo_dir.is_dir() else fpath.name
-        s = audit_skill_file(fpath, rel, eco)
+        s = audit_skill_file(
+            fpath,
+            rel,
+            eco,
+            bloat_warn_tokens=bloat_warn_tokens,
+            bloat_crit_tokens=bloat_crit_tokens,
+            extra_security_rules=extra_security_rules,
+            allowed_install_domains=allowed_install_domains,
+            require_embedded_tests=require_embedded_tests,
+            require_frontmatter=require_frontmatter,
+        )
         summaries.append(s)
         for f in s.findings:
             rule_counts[f.rule] = rule_counts.get(f.rule, 0) + 1
@@ -485,7 +534,7 @@ def audit_repository(
     avg_tok = round(total_tok / len(summaries)) if summaries else 0
     max_tok = max((s.tokens for s in summaries), default=0)
     with_tests = sum(1 for s in summaries if s.has_embedded_tests)
-    bloated = sum(1 for s in summaries if s.tokens >= 1500)
+    bloated = sum(1 for s in summaries if s.tokens >= bloat_warn_tokens)
     cb_checked = sum(s.code_blocks_checked for s in summaries)
     cb_broken = sum(s.code_blocks_broken for s in summaries)
     crit = sum(s.critical_count for s in summaries)

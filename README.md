@@ -236,4 +236,6 @@ SkillTree/
 
 ## License
 
-Currently **All Rights Reserved** while licensing is being finalized. Contact the repository owner before redistributing or commercializing.
+Licensed under the **[Apache License 2.0](LICENSE)** — free for personal, open-source, and commercial use with an explicit patent grant.
+
+*Looking for multi-repo org policies, automated self-healing PR bots, multi-agent rule syncing, or a private signed `.skillpack` registry? Those live in the companion commercial layer (`skilltree-cloud`).*
