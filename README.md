@@ -5,7 +5,7 @@
 SkillTree is a lightweight, 100% offline-capable engine and CI/CD toolkit that turns brittle, hand-written agent instruction files (`SKILL.md`) into a **hierarchical, regression-tested, security-linted, and self-healing skill library**.
 
 > **Live Docs (GitHub Pages):** `https://arjundevane.github.io/SkillTree/` *(available once GitHub Pages is enabled in repository settings)*  
-> **Deep Dives:** [Architecture Guide](docs/ARCHITECTURE.md) · [Offline Benchmark Report](docs/BENCHMARKS.md) · [`.skillpack` Specification](docs/SKILLPACK_SPEC.md)
+> **Deep Dives:** [Architecture Guide](docs/ARCHITECTURE.md) · [Offline Benchmark Report](docs/BENCHMARKS.md) · [20-Repo Public Audit](docs/PUBLIC_AUDIT_REPORT.md) · [`.skillpack` Specification](docs/SKILLPACK_SPEC.md)
 
 ---
 
@@ -134,6 +134,19 @@ Full raw traces are checked into [`benchmark_results/`](benchmark_results/) and 
 
 ---
 
+## Real-World Evidence: Audit of 20 Popular Public Agent-Skill Repos
+
+We ran `python3 cli.py audit` (100% static, parse-only) across **20 top-starred public agent-skill & Cursor-rules repos on GitHub** (>1.5M combined stars, including `obra/superpowers`, `anthropics/skills`, `github/awesome-copilot`, `K-Dense-AI/scientific-agent-skills`, and `sanjeed5/awesome-cursor-rules-mdc`):
+
+* **7,924 skills audited · 0 / 7,924 (0.0%) have embedded executable regression tests.**
+* **47.2% (3,741 skills) exceed 1,500 tokens** (652 exceed 4,000 tokens; single files reach 28k–138k tokens across 15.3M total tokens).
+* **36 critical security pattern matches across 7 repos** (unpinned `curl | sudo bash`, `irm | iex`, red-team reverse shells, and prompt-injection strings—demonstrating why enterprises need PR allowlists and security gates).
+* **Real API rot caught in the wild:** legacy `openai.ChatCompletion.create`, deprecated `gpt-3.5-turbo`, legacy `docker-compose up`, and Pydantic v1 `.parse_obj(` inside a file named `pydantic-v2.md`.
+
+Read the full repo-by-repo breakdown with honest false-positive triage in [docs/PUBLIC_AUDIT_REPORT.md](docs/PUBLIC_AUDIT_REPORT.md).
+
+---
+
 ## Honest Scope & Known Limitations
 
 SkillTree is a working proof of concept, **not** magic. Here is what the experiments actually showed:
@@ -170,12 +183,27 @@ python3 cli.py pack --name unix-dsl-pack --version 1.0.1
 # 5. Verify a portable .skillpack archive (checksums + security + tests)
 python3 cli.py verify packs/unix-dsl-pack-v1.0.1.skillpack
 
-# 6. Auto-heal any rotted skills from local docs
+# 6. Audit ANY external SKILL.md / .cursor/rules / CLAUDE.md repository statically
+python3 cli.py audit /path/to/any-repo
+
+# 7. Auto-heal any rotted skills from local docs
 python3 cli.py heal
 
-# 7. Run the full offline 4-phase benchmark
+# 8. Run the full offline 4-phase benchmark
 python3 benchmark.py --model gemma4:e4b-8k
 python3 benchmark.py --model qwen3.5:2b --eval-only
+```
+
+### Drop-In GitHub Action (PR Gate + Nightly Rot Check)
+
+Use the included reusable action ([`action.yml`](action.yml)) and workflow ([`.github/workflows/skilltree-ci.yml`](.github/workflows/skilltree-ci.yml)) to lint PRs touching `SKILL.md` / `.cursor/rules` / `CLAUDE.md` with inline GitHub annotations and run nightly skill-rot checks:
+
+```yaml
+- uses: arjundevane/SkillTree@main
+  with:
+    path: "."
+    mode: "audit"           # "audit", "verify", or "both"
+    fail-on-warning: "false"
 ```
 
 ---

@@ -1,0 +1,45 @@
+name: "SkillTree Verify & Audit"
+description: "Security lint, context-bloat check, static syntax audit, and embedded regression test runner for SKILL.md, .cursor/rules, CLAUDE.md, and .skillpack repos."
+author: "SkillTree"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Directory or .skillpack path to audit/verify"
+    required: false
+    default: "."
+  mode:
+    description: "'audit' (standard SKILL.md/.cursor/rules/CLAUDE.md), 'verify' (SkillTree embedded tests + .skillpack), or 'both'"
+    required: false
+    default: "audit"
+  fail-on-warning:
+    description: "Fail the check on warnings (broken syntax examples, severe bloat, missing triggers) in addition to critical security findings"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Run SkillTree Audit / Verify
+      shell: bash
+      run: |
+        set -euo pipefail
+        EXTRA_FLAGS="--github-annotations"
+        if [ "${{ inputs.fail-on-warning }}" = "true" ]; then
+          EXTRA_FLAGS="$EXTRA_FLAGS --fail-on-warning"
+        fi
+
+        if [ "${{ inputs.mode }}" = "audit" ] || [ "${{ inputs.mode }}" = "both" ]; then
+          python3 "${{ github.action_path }}/cli.py" audit "${{ inputs.path }}" $EXTRA_FLAGS
+        fi
+
+        if [ "${{ inputs.mode }}" = "verify" ] || [ "${{ inputs.mode }}" = "both" ]; then
+          python3 "${{ github.action_path }}/cli.py" verify
+        fi

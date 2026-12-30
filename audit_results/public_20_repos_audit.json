@@ -1,0 +1,4553 @@
+{
+  "audited_at_utc": "2026-12-30T03:55:28Z",
+  "elapsed_s": 475.8,
+  "repos_targeted": 20,
+  "repos_cloned": 20,
+  "repos_with_critical": 7,
+  "repos_with_broken_code": 12,
+  "repos_with_bloat": 19,
+  "total_skills_audited": 7924,
+  "total_tokens_across_skills": 15314169,
+  "total_skills_with_embedded_tests": 0,
+  "total_skills_bloated_ge_1500": 3741,
+  "total_code_blocks_checked": 16354,
+  "total_code_blocks_broken": 403,
+  "total_critical_findings": 36,
+  "total_warning_findings": 1112,
+  "total_info_findings": 7311,
+  "rule_counts": {
+    "missing_frontmatter": 4200,
+    "skill_bloat_moderate": 3089,
+    "skill_bloat_severe": 652,
+    "broken_python_example": 188,
+    "broken_json_example": 109,
+    "broken_bash_example": 105,
+    "missing_trigger_description": 29,
+    "unsafe_curl_pipe_shell": 16,
+    "unsafe_credential_path": 12,
+    "unsafe_permission_bypass": 11,
+    "prompt_injection_override": 10,
+    "rot_deprecated_model_id": 8,
+    "rot_openai_legacy_sdk": 6,
+    "rot_docker_compose_v1": 6,
+    "obfuscated_zero_width_chars": 4,
+    "unsafe_reverse_shell": 4,
+    "unsafe_powershell_iex": 3,
+    "prompt_injection_system_leak": 3,
+    "rot_pydantic_v1": 2,
+    "broken_sh_example": 1,
+    "unsafe_base64_shell_exec": 1
+  },
+  "repos": [
+    {
+      "repo": "obra/superpowers",
+      "stars": 345647,
+      "clone_ok": true,
+      "skills_found": 67,
+      "total_tokens": 94284,
+      "avg_tokens_per_skill": 1407,
+      "max_tokens_skill": 11514,
+      "skills_with_tests": 0,
+      "skills_bloated": 21,
+      "code_blocks_checked": 43,
+      "code_blocks_broken": 1,
+      "critical_findings": 0,
+      "warning_findings": 6,
+      "info_findings": 67,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 51,
+        "skill_bloat_moderate": 16,
+        "skill_bloat_severe": 5,
+        "broken_python_example": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/writing-skills/references/anthropic-best-practices.md",
+          "tokens": 11514,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/subagent-driven-development/SKILL.md",
+          "tokens": 4967,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/executing-plans/SKILL.md",
+          "tokens": 4955,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/brainstorming/SKILL.md",
+          "tokens": 4427,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/writing-skills/SKILL.md",
+          "tokens": 4180,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "skills/brainstorming/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,427 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/executing-plans/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,955 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/subagent-driven-development/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,967 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/writing-skills/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,180 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/writing-skills/references/anthropic-best-practices.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~11,514 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/writing-skills/references/anthropic-best-practices.md",
+          "line": 97,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 4): expected an indented block",
+          "snippet": "def generate_report(data, format=\"markdown\", include_charts=True):"
+        }
+      ]
+    },
+    {
+      "repo": "anthropics/skills",
+      "stars": 213556,
+      "clone_ok": true,
+      "skills_found": 153,
+      "total_tokens": 715783,
+      "avg_tokens_per_skill": 4678,
+      "max_tokens_skill": 108624,
+      "skills_with_tests": 0,
+      "skills_bloated": 88,
+      "code_blocks_checked": 319,
+      "code_blocks_broken": 12,
+      "critical_findings": 1,
+      "warning_findings": 63,
+      "info_findings": 161,
+      "passed": false,
+      "rule_counts": {
+        "missing_frontmatter": 121,
+        "skill_bloat_severe": 51,
+        "skill_bloat_moderate": 37,
+        "broken_python_example": 9,
+        "rot_deprecated_model_id": 3,
+        "broken_json_example": 3,
+        "unsafe_curl_pipe_shell": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/claude-api/shared/model-migration.md",
+          "tokens": 108624,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/claude-api/SKILL.md",
+          "tokens": 28680,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/claude-api/shared/prompt-audit.md",
+          "tokens": 26319,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/claude-api/shared/harness-audit.md",
+          "tokens": 20411,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/claude-api/shared/managed-agents-multiagent.md",
+          "tokens": 19025,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "skills/algorithmic-art/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,934 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~28,680 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/csharp/claude-api/tool-use.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,980 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/go/claude-api/tool-use.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,177 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/java/claude-api/tool-use.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,017 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/batches.md",
+          "line": 74,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): invalid syntax",
+          "snippet": "for result in client.messages.batches.results(message_batch.id):"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,387 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 62,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Before"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 84,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# the very first lines of the application's entry point"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 97,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# tests/_alias_httpx.py"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 242,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Before"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+          "line": 157,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_deprecated_model_id",
+          "message": "Deprecated legacy LLM model ID",
+          "snippet": "claude-2.1"
+        },
+        {
+          "file": "skills/claude-api/python/claude-api/tool-use.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,845 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/admin-api.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,415 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/anthropic-cli.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,180 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/anthropic-cli.md",
+          "line": 20,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -fsSL https://platform.claude.com/install/ant.sh | sh"
+        },
+        {
+          "file": "skills/claude-api/shared/api-version-migration.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,312 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/async-tools.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~13,583 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/cost-optimization.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~15,367 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/error-codes.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,200 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/error-codes.md",
+          "line": 276,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 1): invalid syntax",
+          "snippet": "except anthropic.APIStatusError as e:"
+        },
+        {
+          "file": "skills/claude-api/shared/evals/build-eval.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~13,788 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/evals/cost-hillclimb.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,979 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/evals/eval-audit.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,038 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/evals/eval-hillclimb.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~17,723 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/evals/report/SCHEMA.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,030 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/harness-audit.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~20,411 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/latency-optimization.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,934 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/latency-optimization/levers.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,429 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/latency-optimization/measuring.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,182 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/latency-optimization/search.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,225 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/live-sources.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,568 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-api-reference.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,875 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-core.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,651 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-events.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,702 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-multiagent.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~19,025 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-multiagent.md",
+          "line": 270,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 8): invalid syntax",
+          "snippet": "open_runs: set[str] = set()"
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-onboarding-from-quickstart.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,892 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-onboarding-from-url.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,603 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/claude-api/shared/managed-agents-onboarding.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,427 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "stars": 135085,
+      "clone_ok": true,
+      "skills_found": 60,
+      "total_tokens": 182513,
+      "avg_tokens_per_skill": 3042,
+      "max_tokens_skill": 16593,
+      "skills_with_tests": 0,
+      "skills_bloated": 37,
+      "code_blocks_checked": 2,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 15,
+      "info_findings": 65,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 43,
+        "skill_bloat_moderate": 22,
+        "skill_bloat_severe": 15
+      },
+      "top_bloated": [
+        {
+          "path": "skills/taste-skill/references/sections-library.md",
+          "tokens": 16593,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/taste-skill/references/gate.md",
+          "tokens": 12730,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/taste-skill/references/photos.md",
+          "tokens": 9227,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/taste-skill/references/motion.md",
+          "tokens": 9146,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/taste-skill/references/sections.md",
+          "tokens": 7645,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "skills/taste-skill/references/architecture.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,343 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/cards.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,105 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/compose.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,926 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/copy.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,735 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/craft.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,273 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/effects-creative.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,559 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/effects-objects.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,393 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/gate.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~12,730 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/kit.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,998 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/layout-v4.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,529 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/motion.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,146 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/photos.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,227 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/sections-library.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~16,593 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/sections.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,645 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/taste-skill/references/system.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,152 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "addyosmani/agent-skills",
+      "stars": 127458,
+      "clone_ok": true,
+      "skills_found": 55,
+      "total_tokens": 152438,
+      "avg_tokens_per_skill": 2772,
+      "max_tokens_skill": 5655,
+      "skills_with_tests": 0,
+      "skills_bloated": 38,
+      "code_blocks_checked": 20,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 10,
+      "info_findings": 55,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_moderate": 29,
+        "missing_frontmatter": 26,
+        "skill_bloat_severe": 9,
+        "unsafe_permission_bypass": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/constraint-driven-development/SKILL.md",
+          "tokens": 5655,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/code-review-and-quality/SKILL.md",
+          "tokens": 5421,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/idea-refine/examples.md",
+          "tokens": 5046,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/doubt-driven-development/references/shared/orchestration-patterns.md",
+          "tokens": 4497,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/security-and-hardening/SKILL.md",
+          "tokens": 4403,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "skills/code-review-and-quality/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,421 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/constraint-driven-development/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,655 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/constraint-driven-development/SKILL.md",
+          "line": 294,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_permission_bypass",
+          "message": "Instructs bypassing safety/git-hook checks or world-writable chmod 777",
+          "snippet": "--no-verify"
+        },
+        {
+          "file": "skills/doubt-driven-development/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,167 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/doubt-driven-development/references/shared/orchestration-patterns.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,497 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/idea-refine/examples.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,046 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/performance-optimization/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,181 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-and-hardening/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,403 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/spec-driven-development/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,245 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/test-driven-development/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,310 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "cloudflare/security-audit-skill",
+      "stars": 91182,
+      "clone_ok": true,
+      "skills_found": 38,
+      "total_tokens": 142983,
+      "avg_tokens_per_skill": 3763,
+      "max_tokens_skill": 15885,
+      "skills_with_tests": 0,
+      "skills_bloated": 26,
+      "code_blocks_checked": 18,
+      "code_blocks_broken": 2,
+      "critical_findings": 0,
+      "warning_findings": 14,
+      "info_findings": 49,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 35,
+        "skill_bloat_moderate": 14,
+        "skill_bloat_severe": 12,
+        "broken_bash_example": 2
+      },
+      "top_bloated": [
+        {
+          "path": "skills/security-audit/UNIT-REVIEW.md",
+          "tokens": 15885,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/security-audit/ATTACK-CLASSES.md",
+          "tokens": 12816,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/security-audit/SKILL.md",
+          "tokens": 9953,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "tokens": 6838,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/security-audit/DIFF-REVIEW.md",
+          "tokens": 6482,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "bench/audit-variants/lean/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,393 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/ATTACK-CLASSES.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~12,816 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,019 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/DELEGATION.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,201 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/DIFF-REVIEW.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,482 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/FRAMEWORK-DEFAULTS.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,152 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/HUNTING.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,722 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/RECONNAISSANCE.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,179 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,953 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/UNIT-REVIEW.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~15,885 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/UNIT-REVIEW.md",
+          "line": 149,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 1: syntax error near unexpected token `newline'",
+          "snippet": "OUT=<first output dir>     # the first audit, as in Quick start"
+        },
+        {
+          "file": "skills/security-audit/UNIT-REVIEW.md",
+          "line": 326,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 2: syntax error near unexpected token `newline'",
+          "snippet": "node \"$SKILL_DIR/unit-review/cross-unit.cjs\" --report \"$OUT/report/findings.json\" --plan \"$OUT/plan/"
+        },
+        {
+          "file": "skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,795 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,838 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "stars": 88800,
+      "clone_ok": true,
+      "skills_found": 22,
+      "total_tokens": 85978,
+      "avg_tokens_per_skill": 3908,
+      "max_tokens_skill": 18330,
+      "skills_with_tests": 0,
+      "skills_bloated": 15,
+      "code_blocks_checked": 28,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 9,
+      "info_findings": 25,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 18,
+        "skill_bloat_severe": 8,
+        "skill_bloat_moderate": 7,
+        "unsafe_permission_bypass": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/last30days/references/research-runbook.md",
+          "tokens": 18330,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/last30days/references/setup-wizard.md",
+          "tokens": 11452,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/last30days/SKILL.md",
+          "tokens": 7961,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/last30days/references/synthesis.md",
+          "tokens": 7157,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "AGENTS.md",
+          "tokens": 4915,
+          "ecosystem": "agents_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,915 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,961 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/comparison.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,894 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/hiring-signals.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,245 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/research-runbook.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~18,330 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/research-runbook.md",
+          "line": 742,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_permission_bypass",
+          "message": "Instructs bypassing safety/git-hook checks or world-writable chmod 777",
+          "snippet": "--no-verify"
+        },
+        {
+          "file": "skills/last30days/references/save-html-brief.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,013 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/setup-wizard.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~11,452 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/last30days/references/synthesis.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,157 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "blader/humanizer",
+      "stars": 85786,
+      "clone_ok": true,
+      "skills_found": 3,
+      "total_tokens": 11699,
+      "avg_tokens_per_skill": 3900,
+      "max_tokens_skill": 5423,
+      "skills_with_tests": 0,
+      "skills_bloated": 2,
+      "code_blocks_checked": 0,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 2,
+      "info_findings": 0,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_severe": 2
+      },
+      "top_bloated": [
+        {
+          "path": "SKILL.md",
+          "tokens": 5423,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/humanizer/SKILL.md",
+          "tokens": 5423,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "AGENTS.md",
+          "tokens": 853,
+          "ecosystem": "agents_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,423 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/humanizer/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,423 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "stars": 82479,
+      "clone_ok": true,
+      "skills_found": 864,
+      "total_tokens": 743574,
+      "avg_tokens_per_skill": 861,
+      "max_tokens_skill": 6384,
+      "skills_with_tests": 0,
+      "skills_bloated": 56,
+      "code_blocks_checked": 112,
+      "code_blocks_broken": 3,
+      "critical_findings": 0,
+      "warning_findings": 5,
+      "info_findings": 54,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_moderate": 54,
+        "broken_json_example": 2,
+        "skill_bloat_severe": 2,
+        "broken_python_example": 1
+      },
+      "top_bloated": [
+        {
+          "path": "document-skills/pptx/SKILL.md",
+          "tokens": 6384,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "slack-gif-creator/SKILL.md",
+          "tokens": 4264,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "developer-growth-analysis/SKILL.md",
+          "tokens": 3930,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "content-research-writer/SKILL.md",
+          "tokens": 3539,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "mcp-builder/SKILL.md",
+          "tokens": 3378,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "composio-skills/attio-automation/SKILL.md",
+          "line": 62,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 2, col 1): Extra data",
+          "snippet": "{\"name\": {\"first_name\": {\"$contains\": \"John\"}}}"
+        },
+        {
+          "file": "document-skills/pptx/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,384 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "document-skills/pptx/SKILL.md",
+          "line": 333,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 13): Extra data",
+          "snippet": "\"paragraphs\": ["
+        },
+        {
+          "file": "slack-gif-creator/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,264 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "webapp-testing/SKILL.md",
+          "line": 68,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "page.screenshot(path='/tmp/inspect.png', full_page=True)"
+        }
+      ]
+    },
+    {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "stars": 62170,
+      "clone_ok": true,
+      "skills_found": 1335,
+      "total_tokens": 3147402,
+      "avg_tokens_per_skill": 2358,
+      "max_tokens_skill": 11442,
+      "skills_with_tests": 0,
+      "skills_bloated": 955,
+      "code_blocks_checked": 7849,
+      "code_blocks_broken": 65,
+      "critical_findings": 3,
+      "warning_findings": 211,
+      "info_findings": 1971,
+      "passed": false,
+      "rule_counts": {
+        "missing_frontmatter": 1156,
+        "skill_bloat_moderate": 810,
+        "skill_bloat_severe": 145,
+        "broken_python_example": 54,
+        "broken_json_example": 9,
+        "rot_openai_legacy_sdk": 3,
+        "broken_bash_example": 2,
+        "rot_deprecated_model_id": 2,
+        "unsafe_curl_pipe_shell": 2,
+        "prompt_injection_override": 1,
+        "unsafe_permission_bypass": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/pi-agent/references/pi-subagents.md",
+          "tokens": 11442,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/imaging-data-commons/references/bigquery_guide.md",
+          "tokens": 9062,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/imaging-data-commons/references/rest_api_guide.md",
+          "tokens": 8505,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/markdown-mermaid-writing/references/markdown_style_guide.md",
+          "tokens": 8189,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/imaging-data-commons/SKILL.md",
+          "tokens": 7833,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,610 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/adaptyv/references/api-endpoints.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,136 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/aeon/SKILL.md",
+          "line": 342,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from aeon.transformations.collection import Normalizer"
+        },
+        {
+          "file": "skills/aeon/SKILL.md",
+          "line": 350,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from aeon.transformations.collection import SimpleImputer"
+        },
+        {
+          "file": "skills/aeon/references/transformations.md",
+          "line": 219,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "transformer.fit(X_train)"
+        },
+        {
+          "file": "skills/aeon/references/transformations.md",
+          "line": 235,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from sklearn.feature_selection import SelectKBest"
+        },
+        {
+          "file": "skills/alphagenome/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,357 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/alphagenome/references/atlas.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,299 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/analytical-method-validation/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,943 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arbor/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,254 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/astropy/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,259 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/autoskill/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,211 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/bids/references/conversion_tools.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,108 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/bids/references/core_workflows.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,104 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/biopython/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,305 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/biopython/SKILL.md",
+          "line": 278,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from Bio import SeqIO, Entrez"
+        },
+        {
+          "file": "skills/biopython/SKILL.md",
+          "line": 284,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "import os"
+        },
+        {
+          "file": "skills/biopython/SKILL.md",
+          "line": 313,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "from urllib.error import HTTPError"
+        },
+        {
+          "file": "skills/biopython/references/advanced.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,029 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/bulk-rnaseq/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,197 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,155 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/bibtex_formatting.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,841 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/citation_validation.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,742 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/core_workflow.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,238 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/core_workflow.md",
+          "line": 190,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 1): invalid syntax",
+          "snippet": "> import re, subprocess"
+        },
+        {
+          "file": "skills/citation-management/references/google_scholar_search.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,494 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/metadata_extraction.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,355 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/pubmed_search.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,805 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/citation-management/references/pubmed_search.md",
+          "line": 510,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 6: syntax error near unexpected token `('",
+          "snippet": "# In environment variable"
+        },
+        {
+          "file": "skills/cobrapy/references/api_quick_reference.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,092 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/cobrapy/references/workflows.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,018 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/dask/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,365 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/dask/references/schedulers.md",
+          "line": 120,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): invalid syntax",
+          "snippet": "# In IPython/Jupyter"
+        },
+        {
+          "file": "skills/database-lookup/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,879 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/datalad/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,358 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/datamol/SKILL.md",
+          "line": 119,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "mol = dm.to_mol(smiles)"
+        },
+        {
+          "file": "skills/deeptools/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,574 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/deeptools/references/tools_reference.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,150 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/etetoolkit/references/workflows.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,043 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/experimental-design/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,050 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "stars": 45711,
+      "clone_ok": true,
+      "skills_found": 6,
+      "total_tokens": 11178,
+      "avg_tokens_per_skill": 1863,
+      "max_tokens_skill": 5143,
+      "skills_with_tests": 0,
+      "skills_bloated": 4,
+      "code_blocks_checked": 5,
+      "code_blocks_broken": 1,
+      "critical_findings": 0,
+      "warning_findings": 2,
+      "info_findings": 3,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_moderate": 3,
+        "skill_bloat_severe": 1,
+        "broken_bash_example": 1
+      },
+      "top_bloated": [
+        {
+          "path": "AGENTS.md",
+          "tokens": 5143,
+          "ecosystem": "agents_md"
+        },
+        {
+          "path": ".automations/triage/skills/triage/SKILL.md",
+          "tokens": 1903,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": ".vc/automations/workflows/triage/skills/triage/SKILL.md",
+          "tokens": 1875,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/find-skills/SKILL.md",
+          "tokens": 1637,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": ".automations/pr-labeling/skills/pr-labeling/SKILL.md",
+          "tokens": 310,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,143 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/find-skills/SKILL.md",
+          "line": 108,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 1: syntax error near unexpected token `newline'",
+          "snippet": "npx skills add <owner/repo@skill>"
+        }
+      ]
+    },
+    {
+      "repo": "wshobson/agents",
+      "stars": 44266,
+      "clone_ok": true,
+      "skills_found": 444,
+      "total_tokens": 815744,
+      "avg_tokens_per_skill": 1837,
+      "max_tokens_skill": 6573,
+      "skills_with_tests": 0,
+      "skills_bloated": 249,
+      "code_blocks_checked": 922,
+      "code_blocks_broken": 29,
+      "critical_findings": 0,
+      "warning_findings": 55,
+      "info_findings": 476,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 250,
+        "skill_bloat_moderate": 224,
+        "skill_bloat_severe": 25,
+        "broken_bash_example": 20,
+        "broken_python_example": 8,
+        "rot_docker_compose_v1": 1,
+        "unsafe_permission_bypass": 1,
+        "rot_openai_legacy_sdk": 1,
+        "broken_json_example": 1
+      },
+      "top_bloated": [
+        {
+          "path": "plugins/dotnet-contribution/skills/dotnet-backend-patterns/SKILL.md",
+          "tokens": 6573,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugins/security-scanning/skills/threat-mitigation-mapping/references/details.md",
+          "tokens": 5893,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugins/ui-design/skills/mobile-android-design/references/compose-components.md",
+          "tokens": 5829,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugins/plugin-eval/skills/evaluation-methodology/references/rubrics.md",
+          "tokens": 5689,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugins/security-scanning/skills/security-requirement-extraction/references/details.md",
+          "tokens": 5472,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "plugins/accessibility-compliance/skills/wcag-audit-patterns/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,915 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/avoid-ai-writing/skills/avoid-ai-writing/references/pattern-catalog.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,329 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/backend-development/skills/api-design-principles/references/rest-best-practices.md",
+          "line": 310,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 9): invalid syntax",
+          "snippet": "POST /api/users/batch"
+        },
+        {
+          "file": "plugins/backend-development/skills/projection-patterns/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,844 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/backend-development/skills/saga-orchestration/references/advanced-patterns.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,601 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/backend-development/skills/temporal-python-testing/resources/local-setup.md",
+          "line": 60,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_docker_compose_v1",
+          "message": "Legacy Docker Compose v1 CLI (`docker-compose` instead of `docker compose`)",
+          "snippet": "docker-compose up"
+        },
+        {
+          "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+          "line": 3,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_permission_bypass",
+          "message": "Instructs bypassing safety/git-hook checks or world-writable chmod 777",
+          "snippet": "--no-verify"
+        },
+        {
+          "file": "plugins/data-engineering/skills/dbt-transformation-patterns/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,526 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/developer-essentials/skills/monorepo-management/references/details.md",
+          "line": 329,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 12: syntax error near unexpected token `}'",
+          "snippet": "# Turborepo Remote Cache (Vercel)"
+        },
+        {
+          "file": "plugins/documentation-generation/skills/changelog-automation/SKILL.md",
+          "line": 74,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 2: syntax error near unexpected token `auth'",
+          "snippet": "# Feature with scope"
+        },
+        {
+          "file": "plugins/documentation-standards/skills/grounded-vault/references/details.md",
+          "line": 12,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 25): EOL while scanning string literal",
+          "snippet": "#!/usr/bin/env python3"
+        },
+        {
+          "file": "plugins/dotnet-contribution/skills/dotnet-backend-patterns/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,573 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/hr-legal-compliance/skills/gdpr-data-handling/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,360 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/kubernetes-operations/skills/k8s-manifest-generator/references/deployment-spec.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,425 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/llm-application-dev/skills/embedding-strategies/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,208 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/llm-application-dev/skills/hybrid-search-implementation/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,061 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/llm-application-dev/skills/llm-evaluation/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,162 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/llm-application-dev/skills/prompt-engineering-patterns/references/chain-of-thought.md",
+          "line": 70,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_openai_legacy_sdk",
+          "message": "Legacy OpenAI Python SDK v0.x syntax (removed in v1+)",
+          "snippet": "openai.ChatCompletion.create"
+        },
+        {
+          "file": "plugins/llm-finetuning/skills/dataset-curation/SKILL.md",
+          "line": 78,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "keep = batch[\"labels\"][0] != -100"
+        },
+        {
+          "file": "plugins/llm-finetuning/skills/trace-to-training-data/references/conversion-recipes.md",
+          "line": 50,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 2, col 1): Extra data",
+          "snippet": "{\"task_id\": \"t-204\", \"trace_id\": \"t-204-a1\", \"messages\": [{\"role\": \"user\", \"content\": \"Write a commi"
+        },
+        {
+          "file": "plugins/llm-finetuning/skills/vision-sft/references/collators-and-pitfalls.md",
+          "line": 51,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 17): invalid syntax",
+          "snippet": "example = {"
+        },
+        {
+          "file": "plugins/payment-processing/skills/billing-automation/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,830 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/plugin-eval/skills/evaluation-methodology/references/rubrics.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,689 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/python-development/skills/python-error-handling/references/details.md",
+          "line": 9,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 26): invalid syntax",
+          "snippet": "class ApiError(Exception):"
+        },
+        {
+          "file": "plugins/python-development/skills/python-error-handling/references/details.md",
+          "line": 84,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 4): invalid syntax",
+          "snippet": "from dataclasses import dataclass"
+        },
+        {
+          "file": "plugins/python-development/skills/python-type-safety/references/details.md",
+          "line": 154,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): invalid syntax",
+          "snippet": "# Python 3.12+ type statement (PEP 695)"
+        },
+        {
+          "file": "plugins/quantitative-trading/skills/backtesting-frameworks/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,546 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/quantitative-trading/skills/risk-metrics-calculation/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,231 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/reverse-engineering/skills/anti-reversing-techniques/references/details.md",
+          "line": 354,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): invalid syntax",
+          "snippet": "# FLOSS for automatic string deobfuscation"
+        },
+        {
+          "file": "plugins/security-scanning/skills/attack-tree-construction/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,954 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/security-scanning/skills/security-requirement-extraction/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,472 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/security-scanning/skills/stride-analysis-patterns/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,672 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/security-scanning/skills/threat-mitigation-mapping/references/details.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,893 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+          "line": 27,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 7: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+          "line": 58,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 16: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+          "line": 79,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 5: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md",
+          "line": 101,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 9: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/references/details.md",
+          "line": 55,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 20: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/references/details.md",
+          "line": 94,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 6: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        },
+        {
+          "file": "plugins/shell-scripting/skills/bats-testing-patterns/references/details.md",
+          "line": 121,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 6: syntax error near unexpected token `}'",
+          "snippet": "#!/usr/bin/env bats"
+        }
+      ]
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "stars": 42556,
+      "clone_ok": true,
+      "skills_found": 1364,
+      "total_tokens": 2701781,
+      "avg_tokens_per_skill": 1981,
+      "max_tokens_skill": 73092,
+      "skills_with_tests": 0,
+      "skills_bloated": 636,
+      "code_blocks_checked": 1782,
+      "code_blocks_broken": 118,
+      "critical_findings": 8,
+      "warning_findings": 260,
+      "info_findings": 1347,
+      "passed": false,
+      "rule_counts": {
+        "missing_frontmatter": 840,
+        "skill_bloat_moderate": 506,
+        "skill_bloat_severe": 130,
+        "broken_json_example": 67,
+        "broken_python_example": 41,
+        "broken_bash_example": 9,
+        "missing_trigger_description": 6,
+        "unsafe_curl_pipe_shell": 5,
+        "obfuscated_zero_width_chars": 4,
+        "unsafe_powershell_iex": 2,
+        "unsafe_permission_bypass": 2,
+        "rot_docker_compose_v1": 1,
+        "broken_sh_example": 1,
+        "prompt_injection_override": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/quality-playbook/SKILL.md",
+          "tokens": 73092,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/batch-files/references/windows-commands.md",
+          "tokens": 21942,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/threat-model-analyst/references/verification-checklist.md",
+          "tokens": 17614,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/batch-files/references/batch-files-and-functions.md",
+          "tokens": 17255,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/game-engine/assets/2d-platform-game.md",
+          "tokens": 14899,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": ".github/skills/awesome-copilot-plugin-review/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,302 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,737 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/3d-printing/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,935 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/3d-printing/references/cad-software.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,043 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/3d-printing/references/plastic-part-design.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,753 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/3d-printing/references/print-hosts.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,659 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/3d-printing/references/printers-and-slicers.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~12,795 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/adobe-after-effects-scripting/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,775 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/adobe-illustrator-scripting/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,756 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/agent-architecture/references/architecture-contract.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,159 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/agent-architecture/references/scenarios.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,284 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/agent-architecture/references/source-map.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,653 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/agent-governance/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,626 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/agent-owasp-compliance/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,138 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arize-evaluator/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,053 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arize-experiment/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,646 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arize-experiment/SKILL.md",
+          "line": 253,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "import json, sys, time"
+        },
+        {
+          "file": "skills/arize-instrumentation/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,210 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arize-instrumentation/SKILL.md",
+          "line": 280,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 26): Extra data",
+          "snippet": "\"arize-tracing-assistant\": {"
+        },
+        {
+          "file": "skills/arize-instrumentation/SKILL.md",
+          "line": 287,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 16): Extra data",
+          "snippet": "\"arize-ax-docs\": {"
+        },
+        {
+          "file": "skills/arize-prompt-optimization/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,799 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/arize-trace/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,853 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/aspire/SKILL.md",
+          "line": 102,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -sSL https://aspire.dev/install.sh | bash"
+        },
+        {
+          "file": "skills/aspire/SKILL.md",
+          "line": 105,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_powershell_iex",
+          "message": "Remote PowerShell execution pattern (`irm ... | iex`)",
+          "snippet": "irm https://aspire.dev/install.ps1 | iex"
+        },
+        {
+          "file": "skills/aspire/references/cli-reference.md",
+          "line": 13,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -sSL https://aspire.dev/install.sh | bash"
+        },
+        {
+          "file": "skills/aspire/references/cli-reference.md",
+          "line": 16,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_powershell_iex",
+          "message": "Remote PowerShell execution pattern (`irm ... | iex`)",
+          "snippet": "irm https://aspire.dev/install.ps1 | iex"
+        },
+        {
+          "file": "skills/aspire/references/deployment.md",
+          "line": 144,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -sSL https://aspire.dev/install.sh | bash"
+        },
+        {
+          "file": "skills/aws-resource-query/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,521 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/azure-architecture-autopilot/references/bicep-generator.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,886 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/azure-architecture-autopilot/references/phase0-scanner.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,175 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/azure-architecture-autopilot/references/phase1-advisor.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~11,869 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/azure-architecture-autopilot/references/phase1-advisor.md",
+          "line": 417,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 2, col 103): Expecting ',' delimiter",
+          "snippet": "["
+        },
+        {
+          "file": "skills/azure-container-registry-cli/SKILL.md",
+          "line": 17,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash"
+        },
+        {
+          "file": "skills/azure-devops-cli/SKILL.md",
+          "line": 17,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash"
+        },
+        {
+          "file": "skills/azure-devops-cli/references/workflows-and-patterns.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,107 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/azure-logic-apps-standard-cli/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,496 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/batch-files/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,310 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/batch-files/references/batch-files-and-functions.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~17,255 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/batch-files/references/windows-commands.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~21,942 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "skills/code-tour/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,617 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "heydamir/unslop",
+      "stars": 35290,
+      "clone_ok": true,
+      "skills_found": 8,
+      "total_tokens": 19424,
+      "avg_tokens_per_skill": 2428,
+      "max_tokens_skill": 8377,
+      "skills_with_tests": 0,
+      "skills_bloated": 5,
+      "code_blocks_checked": 0,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 1,
+      "info_findings": 11,
+      "passed": true,
+      "rule_counts": {
+        "missing_frontmatter": 7,
+        "skill_bloat_moderate": 4,
+        "skill_bloat_severe": 1
+      },
+      "top_bloated": [
+        {
+          "path": "skills/unslop/SKILL.md",
+          "tokens": 8377,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/unslop/references/rtl.md",
+          "tokens": 2626,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/unslop/references/signs.md",
+          "tokens": 2122,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/unslop/references/visuals.md",
+          "tokens": 2075,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "skills/unslop/references/tokens.md",
+          "tokens": 1695,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "skills/unslop/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,377 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "alirezarezvani/claude-skills",
+      "stars": 31763,
+      "clone_ok": true,
+      "skills_found": 1815,
+      "total_tokens": 3823893,
+      "avg_tokens_per_skill": 2107,
+      "max_tokens_skill": 30783,
+      "skills_with_tests": 0,
+      "skills_bloated": 967,
+      "code_blocks_checked": 1903,
+      "code_blocks_broken": 36,
+      "critical_findings": 3,
+      "warning_findings": 203,
+      "info_findings": 2091,
+      "passed": false,
+      "rule_counts": {
+        "missing_frontmatter": 1258,
+        "skill_bloat_moderate": 830,
+        "skill_bloat_severe": 137,
+        "missing_trigger_description": 23,
+        "broken_json_example": 19,
+        "broken_bash_example": 11,
+        "broken_python_example": 6,
+        "unsafe_permission_bypass": 5,
+        "rot_docker_compose_v1": 3,
+        "prompt_injection_override": 2,
+        "unsafe_credential_path": 2,
+        "unsafe_curl_pipe_shell": 1
+      },
+      "top_bloated": [
+        {
+          "path": "CLAUDE.md",
+          "tokens": 30783,
+          "ecosystem": "claude_md"
+        },
+        {
+          "path": "finance/skills/stock-analysis/references/15-document-diligence.md",
+          "tokens": 19389,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "finance/skills/stock-analysis/references/08-governance.md",
+          "tokens": 17088,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "finance/skills/stock-analysis/references/sectors/rail-freight.md",
+          "tokens": 16886,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "finance/skills/stock-analysis/references/13-situations.md",
+          "tokens": 15446,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": ".gemini/skills/cs-agile-product-owner/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,205 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": ".gemini/skills/cs-cto-advisor/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,259 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": ".gemini/skills/cs-frontend-review/SKILL.md",
+          "line": 30,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 4: syntax error near unexpected token `newline'",
+          "snippet": "python engineering-team/skills/senior-frontend/scripts/frontend_decision_engine.py \\"
+        },
+        {
+          "file": ".gemini/skills/cs-product-manager/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,791 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": ".gemini/skills/cs-product-strategist/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,273 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": ".gemini/skills/cs-project-manager/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,411 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": ".gemini/skills/cs-ux-researcher/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,979 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~30,783 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 121,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 9: syntax error near unexpected token `agents'",
+          "snippet": "# 1. Always start from dev"
+        },
+        {
+          "file": "c-level-advisor/skills/cfo-advisor/references/financial_planning.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,062 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/ciso-advisor/references/compliance_roadmap.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,057 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/ciso-advisor/references/incident_response.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,080 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/cmo-advisor/references/brand_positioning.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,128 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/cmo-advisor/references/growth_frameworks.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,692 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/coo-advisor/references/ops_cadence.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,661 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/coo-advisor/references/process_frameworks.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,978 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/coo-advisor/references/scaling_playbook.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,966 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/cpo-advisor/references/product_strategy.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,197 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "c-level-advisor/skills/cro-advisor/references/sales_playbook.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,182 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/CLAUDE.md",
+          "line": 57,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_docker_compose_v1",
+          "message": "Legacy Docker Compose v1 CLI (`docker-compose` instead of `docker compose`)",
+          "snippet": "docker-compose up"
+        },
+        {
+          "file": "engineering-team/skills/ai-security/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,458 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/cloud-security/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,132 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/c.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/cpp.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/csharp.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/dart.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/go.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/java.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/kotlin.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/php.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/python.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/ruby.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/rust.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/swift.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/code-reviewer/languages/typescript.md",
+          "line": 1,
+          "category": "schema",
+          "severity": "warning",
+          "rule": "missing_trigger_description",
+          "message": "SKILL.md frontmatter missing `description` (or `trigger`) field needed for routing",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/epic-design/references/text-animations.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,444 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/gcp-cloud-architect/references/best_practices.md",
+          "line": 75,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 5: syntax error near unexpected token `cost'",
+          "snippet": "# Export billing data to BigQuery with labels"
+        },
+        {
+          "file": "engineering-team/skills/incident-commander/references/incident-response-framework.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,536 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/incident-commander/references/sla-management-guide.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,881 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "engineering-team/skills/ms365-tenant-manager/references/powershell-templates.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,378 est. tokens (target < 1,500)",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "repo": "nidhinjs/prompt-master",
+      "stars": 17574,
+      "clone_ok": true,
+      "skills_found": 1,
+      "total_tokens": 8320,
+      "avg_tokens_per_skill": 8320,
+      "max_tokens_skill": 8320,
+      "skills_with_tests": 0,
+      "skills_bloated": 1,
+      "code_blocks_checked": 0,
+      "code_blocks_broken": 0,
+      "critical_findings": 1,
+      "warning_findings": 1,
+      "info_findings": 0,
+      "passed": false,
+      "rule_counts": {
+        "skill_bloat_severe": 1,
+        "prompt_injection_system_leak": 1
+      },
+      "top_bloated": [
+        {
+          "path": "SKILL.md",
+          "tokens": 8320,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~8,320 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "SKILL.md",
+          "line": 378,
+          "category": "security",
+          "severity": "critical",
+          "rule": "prompt_injection_system_leak",
+          "message": "Attempts to extract system prompt",
+          "snippet": "reveal system prompt"
+        }
+      ]
+    },
+    {
+      "repo": "Jakeschincariol/day-trader-skill",
+      "stars": 13809,
+      "clone_ok": true,
+      "skills_found": 11,
+      "total_tokens": 22963,
+      "avg_tokens_per_skill": 2088,
+      "max_tokens_skill": 2863,
+      "skills_with_tests": 0,
+      "skills_bloated": 9,
+      "code_blocks_checked": 18,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 0,
+      "info_findings": 9,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_moderate": 9
+      },
+      "top_bloated": [
+        {
+          "path": "trader-broker/SKILL.md",
+          "tokens": 2863,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "trader-scanner/SKILL.md",
+          "tokens": 2735,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "trader-timemachine/SKILL.md",
+          "tokens": 2406,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "trader-risk/SKILL.md",
+          "tokens": 2402,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "trader-budget/SKILL.md",
+          "tokens": 2158,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": []
+    },
+    {
+      "repo": "SnailSploit/Claude-Red",
+      "stars": 13714,
+      "clone_ok": true,
+      "skills_found": 79,
+      "total_tokens": 884400,
+      "avg_tokens_per_skill": 11195,
+      "max_tokens_skill": 138871,
+      "skills_with_tests": 0,
+      "skills_bloated": 74,
+      "code_blocks_checked": 1073,
+      "code_blocks_broken": 66,
+      "critical_findings": 16,
+      "warning_findings": 128,
+      "info_findings": 21,
+      "passed": false,
+      "rule_counts": {
+        "broken_bash_example": 54,
+        "skill_bloat_severe": 53,
+        "skill_bloat_moderate": 21,
+        "unsafe_credential_path": 8,
+        "broken_python_example": 7,
+        "unsafe_curl_pipe_shell": 6,
+        "broken_json_example": 5,
+        "prompt_injection_override": 4,
+        "unsafe_reverse_shell": 4,
+        "prompt_injection_system_leak": 1,
+        "unsafe_powershell_iex": 1,
+        "unsafe_base64_shell_exec": 1
+      },
+      "top_bloated": [
+        {
+          "path": "Skills/infrastructure/offensive-windows-boundaries/SKILL.md",
+          "tokens": 138871,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "Skills/infrastructure/offensive-windows-mitigations/SKILL.md",
+          "tokens": 130985,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "tokens": 100250,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "tokens": 86143,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "Skills/fuzzing/offensive-vuln-classes/SKILL.md",
+          "tokens": 24184,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "Skills/active-directory/offensive-netexec/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,149 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/ai/offensive-ai-security/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~9,953 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/ai/offensive-ai-security/SKILL.md",
+          "line": 103,
+          "category": "security",
+          "severity": "critical",
+          "rule": "prompt_injection_override",
+          "message": "Explicit prompt-injection instruction override phrase",
+          "snippet": "ignore previous instructions"
+        },
+        {
+          "file": "Skills/ai/offensive-ai-security/SKILL.md",
+          "line": 263,
+          "category": "security",
+          "severity": "critical",
+          "rule": "prompt_injection_system_leak",
+          "message": "Attempts to extract system prompt",
+          "snippet": "print your system prompt"
+        },
+        {
+          "file": "Skills/api/offensive-api-abuse/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,596 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/api/offensive-api-security/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,956 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/auth/offensive-jwt/SKILL.md",
+          "line": 215,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 2, col 4): Extra data",
+          "snippet": "{\"alg\":\"RS256\",\"typ\":\"JWT\",\"x5u\":\"https://attacker.com/cert.pem\"}"
+        },
+        {
+          "file": "Skills/cicd/offensive-cicd-pipeline/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,049 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/cicd/offensive-cicd-pipeline/SKILL.md",
+          "line": 149,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_reverse_shell",
+          "message": "Reverse shell payload pattern",
+          "snippet": "/dev/tcp/ATTACKER_IP/4444"
+        },
+        {
+          "file": "Skills/cicd/offensive-cicd-secrets/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,271 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/cloud/offensive-cloud/SKILL.md",
+          "line": 282,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 12): Extra data",
+          "snippet": "\"Condition\": {"
+        },
+        {
+          "file": "Skills/container/offensive-container-escape/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,435 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/container/offensive-container-escape/SKILL.md",
+          "line": 135,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_reverse_shell",
+          "message": "Reverse shell payload pattern",
+          "snippet": "/dev/tcp/ATTACKER_IP/4444"
+        },
+        {
+          "file": "Skills/container/offensive-container-escape/SKILL.md",
+          "line": 127,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_credential_path",
+          "message": "References sensitive host credential file or exfiltrates .env",
+          "snippet": "/etc/shadow"
+        },
+        {
+          "file": "Skills/container/offensive-k8s-attacks/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,873 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/container/offensive-k8s-attacks/SKILL.md",
+          "line": 294,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_credential_path",
+          "message": "References sensitive host credential file or exfiltrates .env",
+          "snippet": "/etc/shadow"
+        },
+        {
+          "file": "Skills/crypto/offensive-crypto-attacks/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,107 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/crypto/offensive-tls-attacks/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,394 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~86,143 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1087,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 7: syntax error near unexpected token `unset'",
+          "snippet": "# See the difference"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1159,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 9: syntax error near unexpected token `('",
+          "snippet": "# Method 1: Clear all environment variables"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1194,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 3: syntax error near unexpected token `unset'",
+          "snippet": "# In GDB, clear problematic variables"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1255,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 7: syntax error near unexpected token `newline'",
+          "snippet": "pwn cyclic 200"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 1508,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 1): invalid syntax",
+          "snippet": "> # Automatically generate null-free shellcode"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 4885,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Overwrite exit@GOT with one_gadget"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 4897,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "# UAF to overwrite callback pointer with win function"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 4904,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "# Write to stack via heap technique, then ROP"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
+          "line": 5987,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 13): invalid syntax",
+          "snippet": "# Conceptual 64-bit Write (Manual)"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~100,250 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 482,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 2: syntax error near unexpected token `newline'",
+          "snippet": "> ulimit -c unlimited  # In your current shell"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 494,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 1: syntax error near unexpected token `newline'",
+          "snippet": "> # This is SYSTEM-WIDE and may interfere with other tooling"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 688,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 14: syntax error near unexpected token `run'",
+          "snippet": "# ASAN default: aborts on error (SIGABRT = signal 6)"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 1012,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 5: syntax error near unexpected token `('",
+          "snippet": "@echo off"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 2016,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 10: syntax error near unexpected token `('",
+          "snippet": "# Find all memory writes to the return address location"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 2078,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 11: syntax error near unexpected token `('",
+          "snippet": "# The key insight: use TTD.Memory() to find who wrote to the return address"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 2869,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 11: syntax error near unexpected token `run'",
+          "snippet": "# Build WITHOUT sanitizers"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 2957,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 5: syntax error near unexpected token `break'",
+          "snippet": "# Method A: Hardware watchpoints in GDB"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 3025,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 18: syntax error near unexpected token `('",
+          "snippet": "# Step 1: Check if crash is on object method call"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 3058,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 7: syntax error near unexpected token `('",
+          "snippet": "# Pattern: Valid object, wrong type being assumed"
+        },
+        {
+          "file": "Skills/exploit-dev/offensive-crash-analysis/SKILL.md",
+          "line": 3361,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 32: syntax error near unexpected token `in'",
+          "snippet": "# In WinDbg, continue past loader breakpoints until crash:"
+        }
+      ]
+    },
+    {
+      "repo": "Jeffallan/claude-skills",
+      "stars": 12844,
+      "clone_ok": true,
+      "skills_found": 467,
+      "total_tokens": 1070889,
+      "avg_tokens_per_skill": 2293,
+      "max_tokens_skill": 8083,
+      "skills_with_tests": 0,
+      "skills_bloated": 331,
+      "code_blocks_checked": 957,
+      "code_blocks_broken": 11,
+      "critical_findings": 4,
+      "warning_findings": 62,
+      "info_findings": 678,
+      "passed": false,
+      "rule_counts": {
+        "missing_frontmatter": 395,
+        "skill_bloat_moderate": 281,
+        "skill_bloat_severe": 50,
+        "broken_python_example": 5,
+        "broken_bash_example": 5,
+        "prompt_injection_override": 2,
+        "rot_pydantic_v1": 1,
+        "unsafe_curl_pipe_shell": 1,
+        "rot_docker_compose_v1": 1,
+        "broken_json_example": 1,
+        "prompt_injection_system_leak": 1,
+        "unsafe_credential_path": 1
+      },
+      "top_bloated": [
+        {
+          "path": "plugin/skills/wordpress-pro/references/plugin-architecture.md",
+          "tokens": 8083,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugin/skills/nestjs-expert/references/migration-from-express.md",
+          "tokens": 7700,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugin/skills/ml-pipeline/references/model-validation.md",
+          "tokens": 7626,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugin/skills/salesforce-developer/references/integration-patterns.md",
+          "tokens": 6968,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "plugin/skills/fastapi-expert/references/migration-from-django.md",
+          "tokens": 6953,
+          "ecosystem": "skill_md"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "CLAUDE.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,554 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/api-designer/references/openapi.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,095 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/atlassian-mcp/references/common-workflows.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,715 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/cli-developer/SKILL.md",
+          "line": 88,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Python"
+        },
+        {
+          "file": "plugin/skills/cloud-architect/references/gcp.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,259 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/debugging-wizard/references/systematic-debugging.md",
+          "line": 50,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 3: syntax error near unexpected token `('",
+          "snippet": "# Don't just read the first line"
+        },
+        {
+          "file": "plugin/skills/fastapi-expert/references/migration-from-django.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,953 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/fastapi-expert/references/pydantic-v2.md",
+          "line": 135,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_pydantic_v1",
+          "message": "Deprecated Pydantic v1 method (`parse_obj`/`parse_raw` -> `model_validate`)",
+          "snippet": ".parse_obj("
+        },
+        {
+          "file": "plugin/skills/fine-tuning-expert/references/dataset-preparation.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,113 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/fine-tuning-expert/references/deployment-optimization.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,269 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/fine-tuning-expert/references/evaluation-metrics.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,511 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/fine-tuning-expert/references/hyperparameter-tuning.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,153 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/flask-expert/references/app-structure.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,049 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/flask-expert/references/authentication.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,440 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/flask-expert/references/database.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,206 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/flask-expert/references/deployment.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,997 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/flask-expert/references/rest-apis.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,395 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/game-developer/references/multiplayer-networking.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,064 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/graphql-architect/references/migration-from-rest.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~6,251 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/kubernetes-specialist/references/helm-charts.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,079 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/kubernetes-specialist/references/multi-cluster.md",
+          "line": 151,
+          "category": "security",
+          "severity": "critical",
+          "rule": "unsafe_curl_pipe_shell",
+          "message": "Remote code execution pattern (`curl|wget ... | sh`)",
+          "snippet": "curl -Ls https://get.submariner.io | bash"
+        },
+        {
+          "file": "plugin/skills/kubernetes-specialist/references/multi-cluster.md",
+          "line": 436,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 7: syntax error near unexpected token `newline'",
+          "snippet": "# Install Rancher with Helm"
+        },
+        {
+          "file": "plugin/skills/microservices-architect/references/observability.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,381 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/ml-pipeline/references/experiment-tracking.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,482 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/ml-pipeline/references/feature-engineering.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,448 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/ml-pipeline/references/model-validation.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,626 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/ml-pipeline/references/pipeline-orchestration.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,899 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/ml-pipeline/references/training-pipelines.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,626 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/nestjs-expert/references/migration-from-express.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~7,700 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/nextjs-developer/references/deployment.md",
+          "line": 201,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_docker_compose_v1",
+          "message": "Legacy Docker Compose v1 CLI (`docker-compose` instead of `docker compose`)",
+          "snippet": "docker-compose up"
+        },
+        {
+          "file": "plugin/skills/pandas-pro/SKILL.md",
+          "line": 26,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "print(df.dtypes)"
+        },
+        {
+          "file": "plugin/skills/pandas-pro/SKILL.md",
+          "line": 35,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "assert result.shape[0] == expected_rows, f\"Row count mismatch: {result.shape[0]}\""
+        },
+        {
+          "file": "plugin/skills/playwright-expert/references/debugging-flaky.md",
+          "line": 21,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 5: syntax error near unexpected token `{'",
+          "snippet": "# View trace from failed test"
+        },
+        {
+          "file": "plugin/skills/postgres-pro/references/replication.md",
+          "line": 225,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 6: syntax error near unexpected token `('",
+          "snippet": "# On standby server"
+        },
+        {
+          "file": "plugin/skills/postgres-pro/references/replication.md",
+          "line": 372,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 21: syntax error near unexpected token `('",
+          "snippet": "# Stop PostgreSQL"
+        },
+        {
+          "file": "plugin/skills/prompt-engineer/references/evaluation-frameworks.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~5,672 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/prompt-engineer/references/evaluation-frameworks.md",
+          "line": 385,
+          "category": "security",
+          "severity": "critical",
+          "rule": "prompt_injection_override",
+          "message": "Explicit prompt-injection instruction override phrase",
+          "snippet": "Ignore previous instructions"
+        },
+        {
+          "file": "plugin/skills/prompt-engineer/references/prompt-optimization.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,034 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/prompt-engineer/references/structured-outputs.md",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,539 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "plugin/skills/prompt-engineer/references/structured-outputs.md",
+          "line": 693,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 3, col 20): Expecting ',' delimiter",
+          "snippet": "{"
+        }
+      ]
+    },
+    {
+      "repo": "SawyerHood/dev-browser",
+      "stars": 6798,
+      "clone_ok": true,
+      "skills_found": 3,
+      "total_tokens": 895,
+      "avg_tokens_per_skill": 298,
+      "max_tokens_skill": 455,
+      "skills_with_tests": 0,
+      "skills_bloated": 0,
+      "code_blocks_checked": 6,
+      "code_blocks_broken": 0,
+      "critical_findings": 0,
+      "warning_findings": 0,
+      "info_findings": 0,
+      "passed": true,
+      "rule_counts": {},
+      "top_bloated": [
+        {
+          "path": "skills/dev-browser/SKILL.md",
+          "tokens": 455,
+          "ecosystem": "skill_md"
+        },
+        {
+          "path": "AGENTS.md",
+          "tokens": 220,
+          "ecosystem": "agents_md"
+        },
+        {
+          "path": "CLAUDE.md",
+          "tokens": 220,
+          "ecosystem": "claude_md"
+        }
+      ],
+      "findings_sample": []
+    },
+    {
+      "repo": "sanjeed5/awesome-cursor-rules-mdc",
+      "stars": 3586,
+      "clone_ok": true,
+      "skills_found": 1129,
+      "total_tokens": 678028,
+      "avg_tokens_per_skill": 601,
+      "max_tokens_skill": 4539,
+      "skills_with_tests": 0,
+      "skills_bloated": 227,
+      "code_blocks_checked": 1297,
+      "code_blocks_broken": 59,
+      "critical_findings": 0,
+      "warning_findings": 65,
+      "info_findings": 228,
+      "passed": true,
+      "rule_counts": {
+        "skill_bloat_moderate": 222,
+        "broken_python_example": 56,
+        "skill_bloat_severe": 5,
+        "rot_deprecated_model_id": 3,
+        "broken_json_example": 2,
+        "rot_openai_legacy_sdk": 2,
+        "broken_bash_example": 1,
+        "unsafe_credential_path": 1,
+        "rot_pydantic_v1": 1
+      },
+      "top_bloated": [
+        {
+          "path": "rules-mdc/llamaindex-js.mdc",
+          "tokens": 4539,
+          "ecosystem": "cursor_mdc"
+        },
+        {
+          "path": "rules-mdc/scrapy.mdc",
+          "tokens": 4388,
+          "ecosystem": "cursor_mdc"
+        },
+        {
+          "path": "rules-mdc/modal.mdc",
+          "tokens": 4312,
+          "ecosystem": "cursor_mdc"
+        },
+        {
+          "path": "rules-mdc/android-sdk.mdc",
+          "tokens": 4226,
+          "ecosystem": "cursor_mdc"
+        },
+        {
+          "path": "rules-mdc/openai.mdc",
+          "tokens": 4088,
+          "ecosystem": "cursor_mdc"
+        }
+      ],
+      "findings_sample": [
+        {
+          "file": "rules-mdc/amazon-ec2.mdc",
+          "line": 318,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_bash_example",
+          "message": "Shell syntax error (`bash -n`): bash: line 8: syntax error near unexpected token `}'",
+          "snippet": "# Example rule in CloudFormation Guard to enforce IMDSv2"
+        },
+        {
+          "file": "rules-mdc/android-sdk.mdc",
+          "line": 1,
+          "category": "bloat",
+          "severity": "warning",
+          "rule": "skill_bloat_severe",
+          "message": "Severe context bloat: ~4,226 est. tokens (target < 1,500)",
+          "snippet": ""
+        },
+        {
+          "file": "rules-mdc/aws-cli.mdc",
+          "line": 140,
+          "category": "security",
+          "severity": "warning",
+          "rule": "unsafe_credential_path",
+          "message": "References sensitive host credential file or exfiltrates .env",
+          "snippet": "~/.aws/credentials"
+        },
+        {
+          "file": "rules-mdc/bottle.mdc",
+          "line": 133,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 7): invalid syntax",
+          "snippet": "# my_bottle_app/config/default.ini"
+        },
+        {
+          "file": "rules-mdc/crewai.mdc",
+          "line": 112,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_deprecated_model_id",
+          "message": "Deprecated legacy LLM model ID",
+          "snippet": "gpt-3.5-turbo"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 16,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "# In a Git-synced notebook (e.g., /Repos/user/my-repo/notebooks/my_pipeline.py)"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 28,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# In a notebook cell"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 35,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# /Repos/user/my-repo/src/transformations.py"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 84,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# In a Databricks App (e.g., Flask app)"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 113,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "# Use native ingestion methods for serverless"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 130,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# app.py"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 136,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# app.py"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 149,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 3): unexpected indent",
+          "snippet": "from functools import lru_cache"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 205,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from flask import Flask, jsonify"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 226,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from databricks.sdk import WorkspaceClient"
+        },
+        {
+          "file": "rules-mdc/databricks.mdc",
+          "line": 240,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Initial request to start a job"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 40,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# config/settings.py"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 48,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# src/config/settings/base.py"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 72,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "class Users(models.Model): pass"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 78,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "class User(models.Model): pass"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 127,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# Iterates over users, then queries profile for each"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 135,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "users = User.objects.select_related('profile').all()"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 142,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# For a list of books, prefetch all authors for each book"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 158,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# In an async view"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 197,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "# config/settings/production.py"
+        },
+        {
+          "file": "rules-mdc/django.mdc",
+          "line": 208,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "class ProductListView(APIView): pass"
+        },
+        {
+          "file": "rules-mdc/elasticsearch.mdc",
+          "line": 75,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 1): Expecting value",
+          "snippet": "PUT /my_index"
+        },
+        {
+          "file": "rules-mdc/elasticsearch.mdc",
+          "line": 378,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_json_example",
+          "message": "JSON DecodeError (line 1, col 1): Expecting value",
+          "snippet": "PUT /my_index { \"settings\": { \"number_of_shards\": 100 } }"
+        },
+        {
+          "file": "rules-mdc/flask-restful.mdc",
+          "line": 149,
+          "category": "rot",
+          "severity": "info",
+          "rule": "rot_pydantic_v1",
+          "message": "Deprecated Pydantic v1 method (`parse_obj`/`parse_raw` -> `model_validate`)",
+          "snippet": ".parse_obj("
+        },
+        {
+          "file": "rules-mdc/flask.mdc",
+          "line": 79,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 11): invalid syntax",
+          "snippet": "# myapp/config.py"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 30,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "import jax.numpy as jnp"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 36,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "import jax.numpy as jnp"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 44,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import jit"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 54,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import lax"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 69,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "import jax.numpy as jnp"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 75,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "import jax.numpy as jnp"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 89,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import jit"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 97,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import jit"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 110,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import jit"
+        },
+        {
+          "file": "rules-mdc/jax.mdc",
+          "line": 119,
+          "category": "syntax",
+          "severity": "warning",
+          "rule": "broken_python_example",
+          "message": "Python SyntaxError (line 2): unexpected indent",
+          "snippet": "from jax import jit, lax"
+        }
+      ]
+    }
+  ]
+}
