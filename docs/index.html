@@ -353,8 +353,8 @@ flowchart LR
     D --> M
     M --> V["4. Execution Sandbox\nRuns real code + assertions"]
     V -->|"Pass"| OUT["Verified Result"]
-    V -->|"New Pattern Passed"| DIST["5. Execution-Gated Distiller\nLint + Test -> Write Skill"]
-    V -->|"Rot Detected"| HEAL["6. Self-Healer\nDocs -> Fix -> Bump v1.0.1"]
+    V -->|"New Pattern Passed"| DIST["5. Execution-Gated Distiller\nLint + Test → Write Skill"]
+    V -->|"Rot Detected"| HEAL["6. Self-Healer\nDocs → Fix → Bump v1.0.1"]
     DIST --> S
     HEAL --> S
           </div>
@@ -381,7 +381,7 @@ graph TD
           <div class="diagram-title">3. CI/CD Verification &amp; Automated Rot Healing</div>
           <div class="mermaid">
 flowchart LR
-    P1[".skillpack v1.0.0\nSHA-256 + 5/5 Tests Pass"] --> ROT["Simulated API Drift / Rot\n(e.g. >m flipped to <m)"]
+    P1[".skillpack v1.0.0\nSHA-256 + 5/5 Tests Pass"] --> ROT["Simulated API Drift / Rot\n(inverted dc comparator)"]
     ROT --> CI["cli.py verify\nCatches Failure Immediately"]
     CI --> HEAL["cli.py heal\nRe-reads Docs + Repairs Code"]
     HEAL --> GATE["Security Linter +\nSandbox Tests"]

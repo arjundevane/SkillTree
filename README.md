@@ -92,7 +92,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    P1["Signed .skillpack v1.0.0\nSHA-256 + 5/5 Tests Green"] --> ROT["API Change / Skill Rot\n(e.g. >m corrupted to <m)"]
+    P1["Signed .skillpack v1.0.0\nSHA-256 + 5/5 Tests Green"] --> ROT["API Change / Skill Rot\n(inverted dc comparator)"]
     ROT --> CI1["cli.py verify\nCI Detects Rotted Skill"]
     CI1 --> DOCS["Re-fetch Local Docs\n+ Failure Traceback"]
     DOCS --> FIX["Local Model Repairs Code\n& Re-distills Instructions"]
